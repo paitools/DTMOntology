@@ -1,0 +1,483 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix sf:  <http://www.opengis.net/ont/sf#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix dtm: <https://paitools.github.io/DTMOntology/DTM.owl#> .
+@prefix ex: <http://example.org/individuals#> .
+@prefix map: <http://example.org/mappings#> .
+
+
+#########################################################################
+#  Subclass
+#########################################################################
+
+map:SubclassMapping a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "subclasses" ] ;
+
+  rr:subjectMap [
+    rr:column "Class" ;
+    rr:termType rr:IRI
+  ] ;
+
+  rr:predicateObjectMap [
+    rr:predicate rdfs:subClassOf ;
+    rr:objectMap [
+      rr:column "rdfs__subClassOf" ;
+      rr:termType rr:IRI
+    ]
+  ] ;
+.
+
+#########################################################################
+#  Observation
+#########################################################################
+
+map:ObservationMapping a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "observation" ] ;
+
+  rr:subjectMap [
+    rr:template "http://example.org/observation/{sensor}/{timestamp}" ;
+    rr:class sosa:Observation
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:madeBySensor ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sensor}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:resultTime ;
+    rr:objectMap [ rr:column "timestamp" ; rr:datatype xsd:dateTime ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:hasSimpleResult ;
+    rr:objectMap [ rr:column "value" ; rr:datatype xsd:float ]
+  ] ;
+.
+
+#########################################################################
+#  PumpSystem
+#########################################################################
+
+map:PumpSystemMapping a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "pumpsystem" ] ;
+
+  rr:subjectMap [
+    rr:template "http://example.org/individuals#{Individual}" ;
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate rdf:type ;
+    rr:objectMap [ rr:constant dtm:PumpSystem ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:hasSubSystem ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__hasSubSystem}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:implements ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__implements}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:isHostedBy ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__isHostedBy}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:isSubSystemOf ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__isSubSystemOf}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:madeExecution ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__madeExecution}" ]
+  ] ;
+.
+
+#########################################################################
+#  Point
+#########################################################################
+
+map:PointMapping a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "point" ] ;
+
+  rr:subjectMap [
+    rr:template "http://example.org/individuals#{Individual}" ;
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate rdf:type ;
+    rr:objectMap [ rr:constant sf:Point ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate geo:asWKT ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{geo__asWKT}" ]
+  ] ;
+.
+
+#########################################################################
+#  HeatExchangerSystem
+#########################################################################
+
+map:HeatExchangerSystemMapping a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "heatexchangersystem" ] ;
+
+  rr:subjectMap [
+    rr:template "http://example.org/individuals#{Individual}" ;
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate rdf:type ;
+    rr:objectMap [ rr:constant dtm:HeatExchangerSystem ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:hasSubSystem ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__hasSubSystem}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:implements ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__implements}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:isHostedBy ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__isHostedBy}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:isSubSystemOf ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__isSubSystemOf}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:madeExecution ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__madeExecution}" ]
+  ] ;
+.
+
+#########################################################################
+#  Platform
+#########################################################################
+
+map:PlatformMapping a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "platform" ] ;
+
+  rr:subjectMap [
+    rr:template "http://example.org/individuals#{Individual}" ;
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate rdf:type ;
+    rr:objectMap [ rr:constant sosa:Platform ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate geo:hasGeometry ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{geo__hasGeometry}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:hosts ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__hosts}" ]
+  ] ;
+.
+
+#########################################################################
+#  Property
+#########################################################################
+
+map:PropertyMapping a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "property" ] ;
+
+  rr:subjectMap [
+    rr:template "http://example.org/individuals#{Individual}" ;
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate rdf:type ;
+    rr:objectMap [ rr:constant sosa:Property ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate qudt:hasUnit ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{qudt__hasUnit}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:isObservedBy ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__isObservedBy}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:isPropertyOf ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__isPropertyOf}" ]
+  ] ;
+.
+
+#########################################################################
+#  TargetProperty
+#########################################################################
+
+map:TargetPropertyMapping a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "targetproperty" ] ;
+
+  rr:subjectMap [
+    rr:template "http://example.org/individuals#{Individual}" ;
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate rdf:type ;
+    rr:objectMap [ rr:constant dtm:TargetProperty ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate dtm:hasTargetValue ;
+	rr:objectMap [ rr:column "dtm__hasTargetValue" ; rr:datatype xsd:float ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate dtm:hasTolerance ;
+	rr:objectMap [ rr:column "dtm__hasTolerance" ; rr:datatype xsd:float ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate dtm:isTargetPropertyOf ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{dtm__isTargetPropertyOf}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:isObservedBy ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__isObservedBy}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:isPropertyOf ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__isPropertyOf}" ]
+  ] ;
+.
+
+#########################################################################
+#  ProcessingSystem
+#########################################################################
+
+map:ProcessingSystemMapping a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "processingsystem" ] ;
+
+  rr:subjectMap [
+    rr:template "http://example.org/individuals#{Individual}" ;
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate rdf:type ;
+    rr:objectMap [ rr:constant dtm:ProcessingSystem ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:hasSubSystem ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__hasSubSystem}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:implements ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__implements}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:isHostedBy ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__isHostedBy}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:isSubSystemOf ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__isSubSystemOf}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:madeExecution ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__madeExecution}" ]
+  ] ;
+.
+
+#########################################################################
+#  Structure
+#########################################################################
+
+map:StructureMapping a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "structure" ] ;
+
+  rr:subjectMap [
+    rr:template "http://example.org/individuals#{Individual}" ;
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate rdf:type ;
+    rr:objectMap [ rr:constant dtm:Structure ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate geo:hasGeometry ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{geo__hasGeometry}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:hosts ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__hosts}" ]
+  ] ;
+.
+
+#########################################################################
+#  Device
+#########################################################################
+
+map:DeviceMapping a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "device" ] ;
+
+  rr:subjectMap [
+    rr:template "http://example.org/individuals#{Individual}" ;
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate rdf:type ;
+    rr:objectMap [ rr:constant dtm:Device ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate geo:hasGeometry ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{geo__hasGeometry}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:hosts ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__hosts}" ]
+  ] ;
+.
+
+#########################################################################
+#  CoolerSystem
+#########################################################################
+
+map:CoolerSystemMapping a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "coolersystem" ] ;
+
+  rr:subjectMap [
+    rr:template "http://example.org/individuals#{Individual}" ;
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate rdf:type ;
+    rr:objectMap [ rr:constant dtm:CoolerSystem ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:hasSubSystem ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__hasSubSystem}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:implements ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__implements}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:isHostedBy ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__isHostedBy}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:isSubSystemOf ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__isSubSystemOf}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:madeExecution ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__madeExecution}" ]
+  ] ;
+.
+
+#########################################################################
+#  Procedure
+#########################################################################
+
+map:ProcedureMapping a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "procedure" ] ;
+
+  rr:subjectMap [
+    rr:template "http://example.org/individuals#{Individual}" ;
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate rdf:type ;
+    rr:objectMap [ rr:constant sosa:Procedure ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:implementedBy ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__implementedBy}" ]
+  ] ;
+.
+
+#########################################################################
+#  Aggregation
+#########################################################################
+
+map:AggregationMapping a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "aggregation" ] ;
+
+  rr:subjectMap [
+    rr:template "http://example.org/individuals#{Individual}" ;
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate rdf:type ;
+    rr:objectMap [ rr:constant dtm:Aggregation ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate dtm:isAggregationOf ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{dtm__isAggregationOf}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:hasSimpleResult ;
+	rr:objectMap [ rr:column "sosa__hasSimpleResult" ; rr:datatype xsd:float ]
+  ] ; 
+  rr:predicateObjectMap [
+    rr:predicate sosa:madeBySystem ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__madeBySystem}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:resultTime ;
+    #rr:objectMap [ rr:template "http://example.org/individuals#{sosa__resultTime}" ]
+	rr:objectMap [ rr:column "sosa__resultTime" ; rr:datatype xsd:dateTime ]
+  ] ;
+.
+
+#########################################################################
+#  FeatureOfInterest
+#########################################################################
+
+map:FeatureOfInterestMapping a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "featureofinterest" ] ;
+
+  rr:subjectMap [
+    rr:template "http://example.org/individuals#{Individual}" ;
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate rdf:type ;
+    rr:objectMap [ rr:constant sosa:FeatureOfInterest ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:hasProperty ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__hasProperty}" ]
+  ] ;
+.
+
+#########################################################################
+#  Sensor
+#########################################################################
+
+map:SensorMapping a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "sensor" ] ;
+
+  rr:subjectMap [
+    rr:template "http://example.org/individuals#{Individual}" ;
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate rdf:type ;
+    rr:objectMap [ rr:constant sosa:Sensor ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate dtm:hasAggregation ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{dtm__hasAggregation}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate dtm:hasTargetProperty ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{dtm__hasTargetProperty}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:hasSubSystem ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__hasSubSystem}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:implements ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__implements}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:isHostedBy ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__isHostedBy}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:isSubSystemOf ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__isSubSystemOf}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:madeExecution ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__madeExecution}" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate sosa:observes ;
+    rr:objectMap [ rr:template "http://example.org/individuals#{sosa__observes}" ]
+  ] ;
+.

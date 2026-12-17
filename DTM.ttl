@@ -1,0 +1,243 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix sf:  <http://www.opengis.net/ont/sf#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix dtm: <https://paitools.github.io/DTMOntology/DTM.owl#> .
+@prefix ex: <http://example.org/individuals#> . 
+
+<https://paitools.github.io/DTMOntology/DTM.owl> a owl:Ontology ;
+	
+	dct:title "DTM – Datacenter Thermal Management Ontology" ;
+	dct:creator [
+        	a foaf:Person ;
+	        foaf:name "Pavle Ivanovic" ;
+        	foaf:mbox <mailto:ivanovip@hsu-hh.de> ;
+	        foaf:homepage <https://orcid.org/0000-0001-7757-094X>
+    	] ;
+	dct:creator [
+        	a foaf:Person ;
+	        foaf:name "Shashini Wanniarachchi" ;
+		foaf:mbox <mailto:wanniars@hsu-hh.de> ;
+        	foaf:homepage <https://orcid.org/0000-0002-0827-2057>
+	] ;
+	dct:creator [
+        	a foaf:Person ;
+	        foaf:name "Maria Maleshkova" ;
+		foaf:mbox <mailto:maleshkm@hsu-hh.de> ;
+        	foaf:homepage <https://orcid.org/0000-0003-3458-4748>
+	] ;
+	dct:created "2026-02-09"^^xsd:date ;
+	rdfs:comment "The DTM Ontology provides a semantic model for representing datacenter thermal management telemetry. It extends the W3C SOSA 2023 standard to capture datacenter cooling concepts, including heat pumps, heat exchangers, pumps, coolers, and re-coolers. Designed for the datacenter thermal management domain, the ontology supports anomaly detection, real-time condition monitoring, and advanced system analytics."@en ;
+	bibo:doi "10.5281/zenodo.25345173" ;
+	dct:bibliographicCitation "Pavle Ivanovic, Shashini Wanniarachchi, Maria Maleshkova (2026): DTM – Datacenter Thermal Management Ontology. https://doi.org/10.5281/zenodo.25345173" ;
+	dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+
+	foaf:fundedBy ex:DTEC ;
+
+	owl:imports <http://www.w3.org/ns/sosa/2023/> .
+
+
+#################################################################
+
+# Ontology Classes 
+
+#################################################################
+
+geo:Feature a owl:Class .
+
+geo:Geometry a owl:Class .
+
+sf:Point a owl:Class ;
+    rdfs:subClassOf geo:Geometry .
+
+sosa:Platform a owl:Class ;
+    rdfs:subClassOf geo:Feature .
+
+sosa:Sensor a owl:Class ;
+    rdfs:subClassOf sosa:System .
+	
+sosa:Property a owl:Class .
+
+sosa:System a owl:Class .
+
+sosa:Procedure a owl:Class .
+
+sosa:Observation a owl:Class ;
+	rdfs:subClassOf sosa:Execution .
+
+sosa:Execution a owl:Class .
+
+sosa:FeatureOfInterest a owl:Class .
+
+#######################################
+
+dtm:PumpSystem a owl:Class ;
+    rdfs:subClassOf sosa:System ;
+    rdfs:label "Pump System" ;
+	rdfs:comment "Represents pumps as sensor systems within data center thermal management installation." .
+
+dtm:CoolerSystem a owl:Class ;
+    rdfs:subClassOf sosa:System ;
+    rdfs:label "Cooler System" ;
+	rdfs:comment "Represents coolers, re-coolers and freecoolers as sensor systems within data center thermal management installation." .
+
+dtm:HeatExchangerSystem a owl:Class ;
+    rdfs:subClassOf sosa:System ;
+    rdfs:label "Heat Exchanger System" ;
+	rdfs:comment "Represents heat exchangers as sensor systems within data center thermal management installation." .
+
+dtm:ProcessingSystem a owl:Class ;
+    rdfs:subClassOf sosa:System ;
+    rdfs:label "Processing System" ;
+	rdfs:comment "Represents processing systems that produce data in a form of aggregations, anomaly detections, classifications, etc." .
+
+dtm:Device a owl:Class ;
+    rdfs:subClassOf sosa:Platform ;
+    rdfs:label "Device" ;
+	rdfs:comment "Represents devices that host sensors, such as pumps, heat exchangers, coolers, etc." .
+
+dtm:Structure a owl:Class ;
+    rdfs:subClassOf sosa:Platform ;
+    rdfs:label "Structure" ;
+	rdfs:comment "Represents structures that host sensors, such as racks, walls, or other installations." .
+
+dtm:Aggregation a owl:Class ;
+    rdfs:subClassOf sosa:Execution ;
+    rdfs:label "Aggregation" ;
+	rdfs:comment "Represents data aggregations as a result of the processing system's execution of the aggregation procedure." .
+
+dtm:TargetProperty a owl:Class ;
+    rdfs:subClassOf sosa:Property ;
+    rdfs:label "Target Property" ;
+	rdfs:comment "Represents a placeholder class for defining operational target properties, including target values and target tolerances." .
+
+	
+#################################################################
+
+# Object Properties
+
+#################################################################
+
+dtm:hasTargetProperty a owl:ObjectProperty ;
+    rdfs:domain sosa:Sensor ;
+    rdfs:range dtm:TargetProperty ;
+    rdfs:label "has target property" ;
+    rdfs:comment "Links a sensor to its operational target property, defined as a specific target value or relative target tolerance." .
+
+dtm:isTargetPropertyOf a owl:ObjectProperty ;
+    rdfs:range sosa:Sensor ;
+    rdfs:domain dtm:TargetProperty ;
+    rdfs:label "is target property of" ;
+    rdfs:comment "Inverse of dtm:hasTargetProperty, linking a target value or target tolerance operational property to the corresponding sensor." .
+
+dtm:hasAggregation a owl:ObjectProperty ;   
+    rdfs:domain sosa:Sensor ;
+    rdfs:range dtm:Aggregation ;
+    owl:inverseOf dtm:isAggregationOf ;
+	rdfs:comment "Links a sensor to an aggregation execution associated with that sensor."@en .
+
+dtm:isAggregationOf a owl:ObjectProperty ;    
+    rdfs:domain dtm:Aggregation ;
+    rdfs:range sosa:Sensor ;
+    owl:inverseOf dtm:hasAggregation ;
+	rdfs:comment "Links an aggregation execution to the sensor with which it is associated."@en .
+
+###########################################
+
+sosa:isHostedBy a owl:ObjectProperty ;
+    rdfs:domain sosa:System ;
+    rdfs:range sosa:Platform .
+	
+sosa:hosts a owl:ObjectProperty ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range sosa:System .
+
+sosa:observes a owl:Property ;
+    rdfs:domain sosa:Sensor ;
+    rdfs:range sosa:OProperty .
+	
+sosa:isObservedBy a owl:Property ;
+    rdfs:domain sosa:Property ;
+    rdfs:range sosa:Sensor .
+
+sosa:observedProperty a owl:ObjectProperty ;
+    rdfs:domain sosa:Observation ;
+    rdfs:range sosa:Property .
+
+sosa:madeBySystem a owl:ObjectProperty ;
+    rdfs:domain sosa:Execution ;
+   rdfs:range sosa:System .
+   
+sosa:madeExecution a owl:ObjectProperty ;
+    rdfs:domain sosa:System ;
+    rdfs:range sosa:Execution .
+	
+sosa:hasSubSystem a owl:ObjectProperty ;
+    rdfs:domain sosa:System ;
+    rdfs:range sosa:System .
+	
+sosa:isSubSystemOf a owl:ObjectProperty ;
+    rdfs:domain sosa:System ;
+    rdfs:range sosa:System .
+
+sosa:implements a owl:ObjectProperty ;
+    rdfs:domain sosa:System ;
+    rdfs:range sosa:Procedure .
+	
+sosa:implementedBy a owl:ObjectProperty ;
+    rdfs:domain sosa:Procedure ;
+    rdfs:range sosa:System .
+
+sosa:hasProperty a owl:ObjectProperty ;
+    rdfs:domain sosa:FeatureOfInterest ;
+    rdfs:range sosa:Property .
+	
+sosa:isPropertyOf a owl:ObjectProperty ;
+    rdfs:domain sosa:Property ;
+    rdfs:range sosa:FeatureOfInterest .
+
+qudt:hasUnit a owl:ObjectProperty ;
+    rdfs:range qudt:Unit .
+
+geo:hasGeometry a owl:ObjectProperty ;	
+    rdfs:domain geo:Feature ;
+    rdfs:range geo:Geometry .	
+	
+
+#################################################################
+
+# Data Properties
+
+#################################################################
+
+dtm:hasTargetValue
+    a owl:DatatypeProperty ;
+    rdfs:label "has target value" ;
+    rdfs:domain dtm:TargetProperty ;
+    rdfs:range xsd:decimal ;
+	rdfs:comment "Specifies the target value associated with a target property."@en .
+
+dtm:hasTolerance
+    a owl:DatatypeProperty ;
+    rdfs:label "has tolerance" ;
+    rdfs:domain dtm:TargetProperty ;
+    rdfs:range xsd:decimal ;
+	rdfs:comment "Specifies the allowed deviation from the target value."@en .
+		
+###########################################
+
+sosa:hasSimpleResult a owl:DatatypeProperty ;
+    rdfs:domain sosa:Execution .
+
+sosa:resultTime a owl:DatatypeProperty ;
+    rdfs:domain sosa:Execution ;
+    rdfs:range xsd:dateTime .
+
