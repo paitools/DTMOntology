@@ -8,7 +8,7 @@ DTMen is a semantic integration framework that bridges ontological system repres
 ## DTM Ontology:
 
 <p align="center">
-  <img src="docs/resources//DTM_Ontology.pdf" width="90%" alt="DTM Ontology">
+  <img src="docs/resources//DTM_Ontology.png" width="90%" alt="DTM Ontology">
   <br><em>DTM Ontology: The core concepts and semantic relationships</em>
 </p>
 
