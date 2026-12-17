@@ -1,0 +1,13 @@
+Class;rdfs:subClassOf
+http://www.opengis.net/ont/sf#Point;http://www.opengis.net/ont/geosparql#Geometry
+http://www.w3.org/ns/sosa/Platform;http://www.opengis.net/ont/geosparql#Feature
+http://www.w3.org/ns/sosa/Sensor;http://www.w3.org/ns/sosa/System
+https://paitools.github.io/DTMOntology/DTM.owl#PumpSystem;http://www.w3.org/ns/sosa/System
+https://paitools.github.io/DTMOntology/DTM.owl#CoolerSystem;http://www.w3.org/ns/sosa/System
+https://paitools.github.io/DTMOntology/DTM.owl#HeatExchangerSystem;http://www.w3.org/ns/sosa/System
+https://paitools.github.io/DTMOntology/DTM.owl#ProcessingSystem;http://www.w3.org/ns/sosa/System
+http://www.w3.org/ns/sosa/Observation;http://www.w3.org/ns/sosa/Execution
+https://paitools.github.io/DTMOntology/DTM.owl#Aggregation;http://www.w3.org/ns/sosa/Execution
+https://paitools.github.io/DTMOntology/DTM.owl#Device;http://www.w3.org/ns/sosa/Platform
+https://paitools.github.io/DTMOntology/DTM.owl#Structure;http://www.w3.org/ns/sosa/Platform
+https://paitools.github.io/DTMOntology/DTM.owl#TargetProperty;http://www.w3.org/ns/sosa/Property

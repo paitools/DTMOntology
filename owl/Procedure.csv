@@ -1,0 +1,2 @@
+Individual;rdf:type;sosa:implementedBy
+AggregationProcedure;sosa:Procedure;AggregationSystem

@@ -1,0 +1,14 @@
+Individual;rdf:type;geo:hasGeometry;sosa:hosts
+PumpUP1;dtm:Device;;PumpUP1System
+HeatPump01;dtm:Device;;HeatPump01System
+HeatPump02;dtm:Device;;HeatPump02System
+HeatPump03;dtm:Device;;HeatPump03System
+HeatPump04;dtm:Device;;HeatPump04System
+HeatPump05;dtm:Device;;HeatPump05System
+HeatPump06;dtm:Device;;HeatPump06System
+HeatPump07;dtm:Device;;HeatPump07System
+HeatPump08;dtm:Device;;HeatPump08System
+FreeCooler;dtm:Device;;FreeCoolerSystem
+Recooler;dtm:Device;;RecoolerSystem
+Cooler;dtm:Device;;CoolerSystem
+HeatExchanger;dtm:Device;;HeatExchangerSystem

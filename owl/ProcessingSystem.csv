@@ -1,0 +1,2 @@
+Individual;rdf:type;sosa:hasSubSystem;sosa:implements;sosa:isHostedBy;sosa:isSubSystemOf;sosa:madeExecution
+AggregationSystem;dtm:ProcessingSystem;;AggregationProcedure;;;

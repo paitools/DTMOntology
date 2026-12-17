@@ -1,0 +1,2 @@
+Individual;rdf:type;geo:hasGeometry;sosa:hosts
+HSUperDatacenter;sosa:Platform;HSUperEntrypoint;PumpUP1,HeatPump01,HeatPump02,HeatPump03,HeatPump04,HeatPump05,HeatPump06,HeatPump07,HeatPump08,FreeCooler,Recooler,Cooler,HeatExchanger,OutsideWall

@@ -1,0 +1,16 @@
+Individual;rdf:type;dtm:hasTargetValue;dtm:hasTolerance;dtm:isTargetPropertyOf;sosa:isObservedBy;sosa:isPropertyOf
+FreeCoolerDifferentialPressureTargetProperty;dtm:TargetProperty;0.7;;FreeCoolerAchievedDifferentialPressureVirtualSensor;;
+PumpUP1DifferentialPressureTargetProperty;dtm:TargetProperty;0.5;;PumpUP1AchievedDifferentialPressureVirtualSensor;;
+CoolerUP3DifferentialPressureTargetProperty;dtm:TargetProperty;0.7;;CoolerUP3AchievedDifferentialPresureVirtualSensor;;
+HeatExchangerDifferentialPressureTargetProperty;dtm:TargetProperty;0.5;;HeatExchangerAchievedDifferentialPressureVirtualSensor;;
+HeatPump01TemperatureTargetProperty;dtm:TargetProperty;20.0;0.0;HeatPump01HotWaterFlowInTemperatureSensor;;
+HeatPump02TemperatureTargetProperty;dtm:TargetProperty;20.0;0.0;HeatPump02HotWaterFlowInTemperatureSensor;;
+HeatPump03TemperatureTargetProperty;dtm:TargetProperty;20.0;0.0;HeatPump03HotWaterFlowInTemperatureSensor;;
+HeatPump04TemperatureTargetProperty;dtm:TargetProperty;20.0;0.0;HeatPump04HotWaterFlowInTemperatureSensor;;
+HeatPump05TemperatureTargetProperty;dtm:TargetProperty;20.0;0.0;HeatPump05HotWaterFlowInTemperatureSensor;;
+HeatPump06TemperatureTargetProperty;dtm:TargetProperty;20.0;0.0;HeatPump06HotWaterFlowInTemperatureSensor;;
+HeatPump07TemperatureTargetProperty;dtm:TargetProperty;20.0;0.0;HeatPump07HotWaterFlowInTemperatureSensor;;
+HeatPump08TemperatureTargetProperty;dtm:TargetProperty;20.0;0.0;HeatPump08HotWaterFlowInTemperatureSensor;;
+CoolerTemperatureTargetProperty;dtm:TargetProperty;18.0;;CoolerMV19TemperatureSensor;;
+CoolerMV1TemperatureTargetProperty;dtm:TargetProperty;17.5;0.5;CoolerFlowInTemperatureSensor;;
+HeatExchangerFlowInTemperatureTargetProperty;dtm:TargetProperty;20.0;;HeatExchangerPrimaryFlowInTemperatureSensor;;
