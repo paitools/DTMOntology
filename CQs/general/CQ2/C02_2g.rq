@@ -1,0 +1,15 @@
+# 2. Which units are assigned to the sensor target properties? 
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dtm: <https://paitools.github.io/DTMOntology/DTM.owl#>
+PREFIX ex: <http://example.org/individuals#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+
+SELECT DISTINCT ?targetProperty ?unit 
+WHERE {
+  ?targetProperty dtm:isTargetPropertyOf ?sensor .
+  ?sensor sosa:observes ?prop .             
+  ?prop qudt:hasUnit ?unit .
+  
+}

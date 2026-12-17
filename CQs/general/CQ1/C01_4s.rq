@@ -1,0 +1,10 @@
+# 4. Which sensors measure differential pressure? 
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ex: <http://example.org/individuals#>
+
+SELECT ?sensor 
+WHERE {
+  ?sensor sosa:observes ex:DeltaPressure . 
+  
+}

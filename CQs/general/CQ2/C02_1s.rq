@@ -1,0 +1,16 @@
+# 1. Which platform hosts the free cooler status sensor?
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX ex: <http://example.org/individuals#>
+PREFIX dtm: <https://paitools.github.io/DTMOntology/DTM.owl#>
+
+SELECT ?platform 
+WHERE {
+  
+  ex:CoolerSystem sosa:isHostedBy ?platform .
+
+
+  
+}
+

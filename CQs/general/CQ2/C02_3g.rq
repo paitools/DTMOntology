@@ -1,0 +1,20 @@
+# 3. Which system types do not have a hosting platform? 
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX ex: <http://example.org/individuals#>
+
+
+SELECT DISTINCT ?systemType
+WHERE {
+  ?systemType rdfs:subClassOf sosa:System .
+
+  # Try to find a hosted instance of this sensor type
+  OPTIONAL {
+    ?system a ?systemType ;
+            sosa:isHostedBy ?platform .
+  }
+
+  # Keep only sensor types where no hosted instance was found
+  FILTER(!BOUND(?platform))
+}

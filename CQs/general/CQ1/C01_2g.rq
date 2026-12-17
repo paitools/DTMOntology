@@ -1,0 +1,9 @@
+# 2. What physical properties do these datacenter sensors observe?
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+
+SELECT DISTINCT ?sensor ?property
+WHERE {
+  ?sensor a sosa:Sensor ;
+          sosa:observes ?property . 
+}

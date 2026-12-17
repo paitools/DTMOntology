@@ -1,0 +1,9 @@
+# 4. Which sensors are monitoring the datacenter cooling system? 
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+
+SELECT ?sensor 
+WHERE {
+  ?sensor sosa:observes ?observation . 
+  
+}

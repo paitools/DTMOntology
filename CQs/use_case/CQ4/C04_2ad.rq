@@ -1,0 +1,19 @@
+# 2. Which sensor measurements deviate more than 10% from target values?
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX dtm: <https://paitools.github.io/DTMOntology/DTM.owl#>
+
+SELECT ?observation ?obsValue ?numValue
+WHERE {
+  ?observation a sosa:Observation ;
+               sosa:madeBySensor ?sensor ;
+               sosa:resultTime ?timestamp ;
+               sosa:hasSimpleResult ?obsValue .
+
+  ?sensor dtm:hasTargetProperty ?targetProperty .
+  ?targetProperty dtm:hasTargetValue ?numValue .
+
+  FILTER( ABS(?obsValue - ?numValue) / ?numValue > 0.10 )
+  FILTER(STRSTARTS(STR(?timestamp), "2026-01-21"))
+}
+

@@ -1,0 +1,13 @@
+# 3. What is the target value of the cooler flow-in temperature sensor?
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dtm: <https://paitools.github.io/DTMOntology/DTM.owl#>
+PREFIX ex: <http://example.org/individuals#>
+
+SELECT ?targetValue
+WHERE {
+     ex:CoolerFlowInTemperatureSensor dtm:hasTargetProperty ?targetProperty .
+	 ?targetProperty dtm:hasTargetValue ?targetValue . 
+	  
+}

@@ -1,0 +1,27 @@
+# 3. Which sensors breach their target value tolerance? 
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX dtm: <https://paitools.github.io/DTMOntology/DTM.owl#>
+PREFIX ex: <http://example.org/individuals#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?observation ?obsValue ?targetValue ?toleranceValue
+WHERE {
+  # Observation
+  ?observation a sosa:Observation ;
+               sosa:madeBySensor ?sensor ;
+               sosa:resultTime ?timestamp ;
+               sosa:hasSimpleResult ?obsValue .
+
+  # Target node
+  ?sensor dtm:hasTargetProperty ?targetNode .
+  
+  ?targetNode dtm:hasTargetValue ?targetValue ;
+              dtm:hasTolerance ?toleranceValue .
+
+  # Breach condition: |obs - target| > tolerance
+  FILTER( ABS(?obsValue - ?targetValue) > ?toleranceValue )
+
+  # Optional: restrict to a date
+  FILTER(STRSTARTS(STR(?timestamp), "2026-01-21"))
+}

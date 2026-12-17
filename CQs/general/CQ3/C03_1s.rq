@@ -1,0 +1,15 @@
+# 1. What is the average recooler flow-in pressure?
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dtm: <https://paitools.github.io/DTMOntology/DTM.owl#>
+PREFIX ex: <http://example.org/individuals#>
+
+
+SELECT ?mean ?value
+WHERE {
+  ?mean a dtm:Aggregation ;
+        dtm:isAggregationOf ex:ReCoolerFlowInPressureSensor ;
+		sosa:hasSimpleResult ?value .
+
+}

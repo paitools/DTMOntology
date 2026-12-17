@@ -1,0 +1,10 @@
+# 3. What virtual sensors are present in the system? 
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ex: <http://example.org/individuals#>
+
+SELECT ?virtsensor 
+WHERE {
+  ?virtsensor sosa:observes ex:DeltaPressure . 
+  
+}

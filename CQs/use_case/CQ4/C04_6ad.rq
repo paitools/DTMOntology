@@ -1,0 +1,14 @@
+# 6. When did the HPC cooling system move to emergency heating state? 
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX ex: <http://example.org/individuals#>
+
+SELECT ?observation ?sysState
+WHERE {  
+  ?observation a sosa:Observation ;
+               sosa:madeBySensor ex:GeneralOperatingModeSensor ;
+               sosa:hasSimpleResult ?sysState .
+
+  FILTER(?sysState = 1.0)
+}

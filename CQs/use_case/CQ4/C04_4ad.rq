@@ -1,0 +1,23 @@
+# 4. Which sensor measurements deviate more than 30% from their mean values? 
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX dtm: <https://paitools.github.io/DTMOntology/DTM.owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?observation ?obsValue ?meanValue
+WHERE {
+  ?observation a sosa:Observation ;
+               sosa:madeBySensor ?sensor ;
+               sosa:resultTime ?timestamp ;
+               sosa:hasSimpleResult ?obsValue .
+			   
+  ?sensor dtm:hasAggregation ?senAgg .
+  
+  ?senAgg a dtm:Aggregation ;
+           sosa:hasSimpleResult ?meanValue .
+		   
+  # deviation > 10%
+  FILTER( ABS(?obsValue - ?meanValue) / ?meanValue > 0.30 )
+
+  FILTER(STRSTARTS(STR(?timestamp), "2026-01-21"))
+}

@@ -1,0 +1,15 @@
+# 5. What target values are assigned to the cooling sensors?
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dtm: <https://paitools.github.io/DTMOntology/DTM.owl#>
+PREFIX ex: <http://example.org/individuals#>
+
+SELECT ?sensor ?targetValue
+WHERE {
+  ?sensor sosa:isSubSystemOf ex:CoolerSystem ;
+          dtm:hasTargetProperty ?targetProperty .
+  ?targetProperty dtm:hasTargetValue ?targetValue . 	  
+		  
+  FILTER(?targetValue != ex:nan)
+}

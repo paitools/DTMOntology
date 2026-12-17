@@ -1,0 +1,10 @@
+# 3. What properties are assigned to heat exchanger primary flow-in temperature sensor?
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ex: <http://example.org/individuals#>
+
+SELECT ?property ?value
+WHERE {  
+  ex:HeatExchangerPrimaryFlowInTemperatureSensor ?property ?value ;
+  
+}

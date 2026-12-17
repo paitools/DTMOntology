@@ -1,0 +1,10 @@
+# 1. Which thermal system hosting platforms are available in the datacenter?
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX dtm: <https://paitools.github.io/DTMOntology/DTM.owl#>
+
+SELECT ?platform 
+WHERE {
+  ?platform a dtm:Device . 
+  
+}

@@ -1,0 +1,14 @@
+# 4. How many pumps are installed in the datacenter thermal management system?
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dtm: <https://paitools.github.io/DTMOntology/DTM.owl#>
+PREFIX ex: <http://example.org/individuals#>
+
+
+SELECT (COUNT(DISTINCT ?platform) AS ?pumpCount)
+WHERE {
+  
+   ?system a dtm:PumpSystem ;
+           sosa:isHostedBy ?platform .
+}

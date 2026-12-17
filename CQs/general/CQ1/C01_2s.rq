@@ -1,0 +1,14 @@
+# 2. Which heat exchanger sensors measure temperature? 
+
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX dtm: <https://paitools.github.io/DTMOntology/DTM.owl#>
+PREFIX ex: <http://example.org/individuals#>
+
+SELECT ?sensor
+WHERE {  
+  ?sensor sosa:isSubSystemOf ex:HeatExchangerSystem ;
+           sosa:observes ex:Temperature .
+                   
+}
+
+
