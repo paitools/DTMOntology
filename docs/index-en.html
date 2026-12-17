@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+ <title>DTM – Datacenter Thermal Management Ontology</title>
+
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://paitools.github.io/DTMOntology/DTM.owl","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://paitools.github.io/DTMOntology/DTM.owl","name":"DTM – Datacenter Thermal Management Ontology", "headline":"Document describing the ontology https://paitools.github.io/DTMOntology/DTM.owl", "datePublished":"2026-02-09", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Pavle Ivanovic","url":"https://orcid.org/0000-0001-7757-094X"},{"@type":"Person","name":"Shashini Wanniarachchi","url":"https://orcid.org/0000-0002-0827-2057"},{"@type":"Person","name":"Maria Maleshkova","url":"https://orcid.org/0000-0003-3458-4748"}]}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/marked@18.0.1/lib/marked.umd.min.js"></script> 
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.14.0/+esm';mermaid.initialize({startOnLoad:false});window.mermaid=mermaid;</script> 
+    <script> 
+function scrollToHash() {
+  var h = location.hash;
+  if (!h || h.length < 2) return;
+  var id;
+  try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView();
+}
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+  if (typeof window.mermaid !== 'undefined') { window.mermaid.run({ querySelector: 'pre code.language-mermaid' }); }
+  loadTOC();
+  scrollToHash();
+  if (document.readyState === 'complete') { setTimeout(scrollToHash, 300); }
+  else { window.addEventListener('load', function(){ setTimeout(scrollToHash, 300); }); }
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+$(function(){
+    loadHash();
+}); $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ }; 
+   </script> 
+  </head> 
+
+<body>
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
+<h1>DTM – Datacenter Thermal Management Ontology</h1>
+<h2>Release: 2026-02-09</h2>
+
+
+<dl>
+<dt>Latest version:</dt>
+<dd><a href="https://paitools.github.io/DTMOntology/DTM.owl">https://paitools.github.io/DTMOntology/DTM.owl</a></dd>
+<dt>Authors:</dt>
+<dd><a href="https://orcid.org/0000-0001-7757-094X">Pavle Ivanovic</a><a href="mailto:ivanovip@hsu-hh.de">&#9993;</a></dd><dd><a href="https://orcid.org/0000-0002-0827-2057">Shashini Wanniarachchi</a><a href="mailto:wanniars@hsu-hh.de">&#9993;</a></dd><dd><a href="https://orcid.org/0000-0003-3458-4748">Maria Maleshkova</a><a href="mailto:maleshkm@hsu-hh.de">&#9993;</a></dd>
+
+<dt>Funder:</dt>
+<dd><a href="http://example.org/individuals#DTEC">http://example.org/individuals#DTEC</a></dd>
+
+<dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank"><img src="https://img.shields.io/badge/License-https://creativecommons.org/licenses/by/4.0/-blue.svg" alt="https://creativecommons.org/licenses/by/4.0/" /></a>
+</dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
+<!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
+<dd>Pavle Ivanovic, Shashini Wanniarachchi, Maria Maleshkova. DTM – Datacenter Thermal Management Ontology.</dd>
+</dl>
+
+<a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a><hr/>
+</div>
+<div class="status">
+<div>
+<span>Ontology Specification Draft</span>
+</div>
+</div>     <div id="abstract"><h2>Abstract</h2><span class="markdown">
+This is a placeholder text for the abstract. The abstract should contain a couple of sentences summarizing the ontology and its purpose.</span>
+</div>
+<div id="toc"></div> 
+
+<!--INTRODUCTION SECTION-->
+    <div id="introduction"><h2 id="intro" class="list">Introduction <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This is a place holder text for the introduction. The introduction should briefly describe the ontology, its motivation, state of the art and goals.</span>
+<div id="namespacedeclarations">
+<h3 id="ns" class="list">Namespace declarations</h3>
+<div id="ns" align="center">
+<table>
+<caption> <a href="#ns"> Table 1</a>: Namespaces used in the document </caption>
+<tbody>
+<tr><td><b>[Ontology NS Prefix]</b></td><td>&lt;https://paitools.github.io/DTMOntology/DTM.owl&gt;</td></tr>
+<tr><td><b>bibo</b></td><td>&lt;http://purl.org/ontology/bibo/&gt;</td></tr>
+<tr><td><b>dct</b></td><td>&lt;http://purl.org/dc/terms/&gt;</td></tr>
+<tr><td><b>dtm</b></td><td>&lt;https://paitools.github.io/DTMOntology/DTM.owl#&gt;</td></tr>
+<tr><td><b>ex</b></td><td>&lt;http://example.org/individuals#&gt;</td></tr>
+<tr><td><b>foaf</b></td><td>&lt;http://xmlns.com/foaf/0.1/&gt;</td></tr>
+<tr><td><b>geo</b></td><td>&lt;http://www.opengis.net/ont/geosparql#&gt;</td></tr>
+<tr><td><b>owl</b></td><td>&lt;http://www.w3.org/2002/07/owl#&gt;</td></tr>
+<tr><td><b>qudt</b></td><td>&lt;http://qudt.org/schema/qudt/&gt;</td></tr>
+<tr><td><b>rdf</b></td><td>&lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;</td></tr>
+<tr><td><b>rdfs</b></td><td>&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</td></tr>
+<tr><td><b>sf</b></td><td>&lt;http://www.opengis.net/ont/sf#&gt;</td></tr>
+<tr><td><b>sosa</b></td><td>&lt;http://www.w3.org/ns/sosa/&gt;</td></tr>
+<tr><td><b>unit</b></td><td>&lt;http://qudt.org/vocab/unit/&gt;</td></tr>
+<tr><td><b>xml</b></td><td>&lt;http://www.w3.org/XML/1998/namespace&gt;</td></tr>
+<tr><td><b>xsd</b></td><td>&lt;http://www.w3.org/2001/XMLSchema#&gt;</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+  
+
+<!--OVERVIEW SECTION-->
+    <div id="overview"><h2 id="overv" class="list">DTM – Datacenter Thermal Management Ontology: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This ontology has the following classes and properties.</span>
+<h4>Classes</h4>
+<ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#Aggregation"
+         title="https://paitools.github.io/DTMOntology/DTM.owl#Aggregation">Aggregation</a>
+   </li>
+   <li>
+      <a href="#CoolerSystem"
+         title="https://paitools.github.io/DTMOntology/DTM.owl#CoolerSystem">Cooler System</a>
+   </li>
+   <li>
+      <a href="#Device"
+         title="https://paitools.github.io/DTMOntology/DTM.owl#Device">Device</a>
+   </li>
+   <li>
+      <a href="#HeatExchangerSystem"
+         title="https://paitools.github.io/DTMOntology/DTM.owl#HeatExchangerSystem">Heat Exchanger System</a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/Observation" title="http://www.w3.org/ns/sosa/Observation">
+         <span>Observation</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/Platform" title="http://www.w3.org/ns/sosa/Platform">
+         <span>Platform</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.opengis.net/ont/sf#Point" title="http://www.opengis.net/ont/sf#Point">
+         <span>Point</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ProcessingSystem"
+         title="https://paitools.github.io/DTMOntology/DTM.owl#ProcessingSystem">Processing System</a>
+   </li>
+   <li>
+      <a href="#PumpSystem"
+         title="https://paitools.github.io/DTMOntology/DTM.owl#PumpSystem">Pump System</a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/Sensor" title="http://www.w3.org/ns/sosa/Sensor">
+         <span>Sensor</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Structure"
+         title="https://paitools.github.io/DTMOntology/DTM.owl#Structure">Structure</a>
+   </li>
+   <li>
+      <a href="#TargetProperty"
+         title="https://paitools.github.io/DTMOntology/DTM.owl#TargetProperty">Target Property</a>
+   </li>
+</ul>
+<h4>Object Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#hasAggregation"
+         title="https://paitools.github.io/DTMOntology/DTM.owl#hasAggregation">
+         <span>has Aggregation</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.opengis.net/ont/geosparql#hasGeometry" title="http://www.opengis.net/ont/geosparql#hasGeometry">
+         <span>has Geometry</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/hasProperty" title="http://www.w3.org/ns/sosa/hasProperty">
+         <span>has Property</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/hasSubSystem" title="http://www.w3.org/ns/sosa/hasSubSystem">
+         <span>has Sub System</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasTargetProperty"
+         title="https://paitools.github.io/DTMOntology/DTM.owl#hasTargetProperty">has target property</a>
+   </li>
+   <li>
+      <a href="#http://qudt.org/schema/qudt/hasUnit" title="http://qudt.org/schema/qudt/hasUnit">
+         <span>has Unit</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/hosts" title="http://www.w3.org/ns/sosa/hosts">
+         <span>hosts</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/implementedBy" title="http://www.w3.org/ns/sosa/implementedBy">
+         <span>implemented By</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/implements" title="http://www.w3.org/ns/sosa/implements">
+         <span>implements</span>
+      </a>
+   </li>
+   <li>
+      <a href="#isAggregationOf"
+         title="https://paitools.github.io/DTMOntology/DTM.owl#isAggregationOf">
+         <span>is Aggregation Of</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/isHostedBy" title="http://www.w3.org/ns/sosa/isHostedBy">
+         <span>is Hosted By</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/isObservedBy" title="http://www.w3.org/ns/sosa/isObservedBy">
+         <span>is Observed By</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/isPropertyOf" title="http://www.w3.org/ns/sosa/isPropertyOf">
+         <span>is Property Of</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/isSubSystemOf" title="http://www.w3.org/ns/sosa/isSubSystemOf">
+         <span>is Sub System Of</span>
+      </a>
+   </li>
+   <li>
+      <a href="#isTargetPropertyOf"
+         title="https://paitools.github.io/DTMOntology/DTM.owl#isTargetPropertyOf">is target property of</a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/madeBySystem" title="http://www.w3.org/ns/sosa/madeBySystem">
+         <span>made By System</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/madeExecution" title="http://www.w3.org/ns/sosa/madeExecution">
+         <span>made Execution</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/observedProperty" title="http://www.w3.org/ns/sosa/observedProperty">
+         <span>observed Property</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/observes" title="http://www.w3.org/ns/sosa/observes">
+         <span>observes</span>
+      </a>
+   </li>
+</ul>
+<h4>Data Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/hasSimpleResult" title="http://www.w3.org/ns/sosa/hasSimpleResult">
+         <span>has Simple Result</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasTargetValue"
+         title="https://paitools.github.io/DTMOntology/DTM.owl#hasTargetValue">has target value</a>
+   </li>
+   <li>
+      <a href="#hasTolerance"
+         title="https://paitools.github.io/DTMOntology/DTM.owl#hasTolerance">has tolerance</a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/resultTime" title="http://www.w3.org/ns/sosa/resultTime">
+         <span>result Time</span>
+      </a>
+   </li>
+</ul>
+<h4>Named Individuals</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/isObservedBy" title="http://www.w3.org/ns/sosa/isObservedBy">
+         <span>is Observed By</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/sosa/observes" title="http://www.w3.org/ns/sosa/observes">
+         <span>observes</span>
+      </a>
+   </li>
+</ul>
+<iframe src="webvowl/index.html"></iframe> 
+</div>
+  
+
+<!--DESCRIPTION SECTION-->
+    <div id="description"><h2 id="desc" class="list">DTM – Datacenter Thermal Management Ontology: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+
+<span class="markdown">The DTM Ontology provides a semantic model for representing datacenter thermal management telemetry. It extends the W3C SOSA 2023 standard to capture datacenter cooling concepts, including heat pumps, heat exchangers, pumps, coolers, and re-coolers. Designed for the datacenter thermal management domain, the ontology supports anomaly detection, real-time condition monitoring, and advanced system analytics.</span></div>
+   
+
+<!--CROSSREF SECTION-->
+   <div id="crossref"><h2 id="crossreference" class="list">Cross-reference for DTM – Datacenter Thermal Management Ontology classes, object properties and data properties <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+This section provides details for each class and property defined by DTM – Datacenter Thermal Management Ontology.
+<div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
+ <h3 id="classes-headline" class="list">Classes</h3>
+ <ul class="hlist">
+  <li><a href="#Aggregation" title="https://paitools.github.io/DTMOntology/DTM.owl#Aggregation">Aggregation</a></li>
+  <li><a href="#CoolerSystem" title="https://paitools.github.io/DTMOntology/DTM.owl#CoolerSystem">Cooler System</a></li>
+  <li><a href="#Device" title="https://paitools.github.io/DTMOntology/DTM.owl#Device">Device</a></li>
+  <li><a href="#HeatExchangerSystem" title="https://paitools.github.io/DTMOntology/DTM.owl#HeatExchangerSystem">Heat Exchanger System</a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/Observation" title="http://www.w3.org/ns/sosa/Observation"> <span>Observation</span> </a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/Platform" title="http://www.w3.org/ns/sosa/Platform"> <span>Platform</span> </a></li>
+  <li><a href="#http://www.opengis.net/ont/sf#Point" title="http://www.opengis.net/ont/sf#Point"> <span>Point</span> </a></li>
+  <li><a href="#ProcessingSystem" title="https://paitools.github.io/DTMOntology/DTM.owl#ProcessingSystem">Processing System</a></li>
+  <li><a href="#PumpSystem" title="https://paitools.github.io/DTMOntology/DTM.owl#PumpSystem">Pump System</a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/Sensor" title="http://www.w3.org/ns/sosa/Sensor"> <span>Sensor</span> </a></li>
+  <li><a href="#Structure" title="https://paitools.github.io/DTMOntology/DTM.owl#Structure">Structure</a></li>
+  <li><a href="#TargetProperty" title="https://paitools.github.io/DTMOntology/DTM.owl#TargetProperty">Target Property</a></li>
+ </ul>
+ <div class="entity" id="Aggregation">
+  <h3>Aggregation<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://paitools.github.io/DTMOntology/DTM.owl#Aggregation</p>
+  <div class="comment">
+   <span class="markdown">Represents data aggregations as a result of the processing system's execution of the aggregation procedure.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/sosa/Execution" target="_blank" title="http://www.w3.org/ns/sosa/Execution">Execution</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#isAggregationOf" title="https://paitools.github.io/DTMOntology/DTM.owl#isAggregationOf">is Aggregation Of</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#hasAggregation" title="https://paitools.github.io/DTMOntology/DTM.owl#hasAggregation">has Aggregation</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="CoolerSystem">
+  <h3>Cooler System<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://paitools.github.io/DTMOntology/DTM.owl#CoolerSystem</p>
+  <div class="comment">
+   <span class="markdown">Represents coolers, re-coolers and freecoolers as sensor systems within data center thermal management installation.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/sosa/System" target="_blank" title="http://www.w3.org/ns/sosa/System">System</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Device">
+  <h3>Device<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://paitools.github.io/DTMOntology/DTM.owl#Device</p>
+  <div class="comment">
+   <span class="markdown">Represents devices that host sensors, such as pumps, heat exchangers, coolers, etc.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#http://www.w3.org/ns/sosa/Platform" title="http://www.w3.org/ns/sosa/Platform">Platform</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="HeatExchangerSystem">
+  <h3>Heat Exchanger System<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://paitools.github.io/DTMOntology/DTM.owl#HeatExchangerSystem</p>
+  <div class="comment">
+   <span class="markdown">Represents heat exchangers as sensor systems within data center thermal management installation.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/sosa/System" target="_blank" title="http://www.w3.org/ns/sosa/System">System</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/Observation">
+  <h3>Observation<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/Observation</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/sosa/Execution" target="_blank" title="http://www.w3.org/ns/sosa/Execution">Execution</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#http://www.w3.org/ns/sosa/observedProperty" title="http://www.w3.org/ns/sosa/observedProperty">observed Property</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/Platform">
+  <h3>Platform<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/Platform</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.opengis.net/ont/geosparql#Feature" target="_blank" title="http://www.opengis.net/ont/geosparql#Feature">Feature</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#Device" title="https://paitools.github.io/DTMOntology/DTM.owl#Device">Device</a> <sup class="type-c" title="class">c</sup>, <a href="#Structure" title="https://paitools.github.io/DTMOntology/DTM.owl#Structure">Structure</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#http://www.w3.org/ns/sosa/hosts" title="http://www.w3.org/ns/sosa/hosts">hosts</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#http://www.w3.org/ns/sosa/isHostedBy" title="http://www.w3.org/ns/sosa/isHostedBy">is Hosted By</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="http://www.opengis.net/ont/sf#Point">
+  <h3>Point<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.opengis.net/ont/sf#Point</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.opengis.net/ont/geosparql#Geometry" target="_blank" title="http://www.opengis.net/ont/geosparql#Geometry">Geometry</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ProcessingSystem">
+  <h3>Processing System<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://paitools.github.io/DTMOntology/DTM.owl#ProcessingSystem</p>
+  <div class="comment">
+   <span class="markdown">Represents processing systems that produce data in a form of aggregations, anomaly detections, classifications, etc.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/sosa/System" target="_blank" title="http://www.w3.org/ns/sosa/System">System</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="PumpSystem">
+  <h3>Pump System<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://paitools.github.io/DTMOntology/DTM.owl#PumpSystem</p>
+  <div class="comment">
+   <span class="markdown">Represents pumps as sensor systems within data center thermal management installation.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/sosa/System" target="_blank" title="http://www.w3.org/ns/sosa/System">System</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/Sensor">
+  <h3>Sensor<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/Sensor</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/sosa/System" target="_blank" title="http://www.w3.org/ns/sosa/System">System</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#hasAggregation" title="https://paitools.github.io/DTMOntology/DTM.owl#hasAggregation">has Aggregation</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasTargetProperty" title="https://paitools.github.io/DTMOntology/DTM.owl#hasTargetProperty">has target property</a> <sup class="type-op" title="object property">op</sup>, <a href="#http://www.w3.org/ns/sosa/observes" title="http://www.w3.org/ns/sosa/observes">observes</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#isAggregationOf" title="https://paitools.github.io/DTMOntology/DTM.owl#isAggregationOf">is Aggregation Of</a> <sup class="type-op" title="object property">op</sup>, <a href="#http://www.w3.org/ns/sosa/isObservedBy" title="http://www.w3.org/ns/sosa/isObservedBy">is Observed By</a> <sup class="type-op" title="object property">op</sup>, <a href="#isTargetPropertyOf" title="https://paitools.github.io/DTMOntology/DTM.owl#isTargetPropertyOf">is target property of</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Structure">
+  <h3>Structure<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://paitools.github.io/DTMOntology/DTM.owl#Structure</p>
+  <div class="comment">
+   <span class="markdown">Represents structures that host sensors, such as racks, walls, or other installations.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#http://www.w3.org/ns/sosa/Platform" title="http://www.w3.org/ns/sosa/Platform">Platform</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="TargetProperty">
+  <h3>Target Property<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://paitools.github.io/DTMOntology/DTM.owl#TargetProperty</p>
+  <div class="comment">
+   <span class="markdown">Represents a placeholder class for defining operational target properties, including target values and target tolerances.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/sosa/Property" target="_blank" title="http://www.w3.org/ns/sosa/Property">Property</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#hasTargetValue" title="https://paitools.github.io/DTMOntology/DTM.owl#hasTargetValue">has target value</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasTolerance" title="https://paitools.github.io/DTMOntology/DTM.owl#hasTolerance">has tolerance</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#isTargetPropertyOf" title="https://paitools.github.io/DTMOntology/DTM.owl#isTargetPropertyOf">is target property of</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#hasTargetProperty" title="https://paitools.github.io/DTMOntology/DTM.owl#hasTargetProperty">has target property</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
+ <h3 id="properties" class="list">Object Properties</h3>
+ <ul class="hlist">
+  <li><a href="#hasAggregation" title="https://paitools.github.io/DTMOntology/DTM.owl#hasAggregation"> <span>has Aggregation</span> </a></li>
+  <li><a href="#http://www.opengis.net/ont/geosparql#hasGeometry" title="http://www.opengis.net/ont/geosparql#hasGeometry"> <span>has Geometry</span> </a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/hasProperty" title="http://www.w3.org/ns/sosa/hasProperty"> <span>has Property</span> </a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/hasSubSystem" title="http://www.w3.org/ns/sosa/hasSubSystem"> <span>has Sub System</span> </a></li>
+  <li><a href="#hasTargetProperty" title="https://paitools.github.io/DTMOntology/DTM.owl#hasTargetProperty">has target property</a></li>
+  <li><a href="#http://qudt.org/schema/qudt/hasUnit" title="http://qudt.org/schema/qudt/hasUnit"> <span>has Unit</span> </a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/hosts" title="http://www.w3.org/ns/sosa/hosts"> <span>hosts</span> </a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/implementedBy" title="http://www.w3.org/ns/sosa/implementedBy"> <span>implemented By</span> </a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/implements" title="http://www.w3.org/ns/sosa/implements"> <span>implements</span> </a></li>
+  <li><a href="#isAggregationOf" title="https://paitools.github.io/DTMOntology/DTM.owl#isAggregationOf"> <span>is Aggregation Of</span> </a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/isHostedBy" title="http://www.w3.org/ns/sosa/isHostedBy"> <span>is Hosted By</span> </a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/isObservedBy" title="http://www.w3.org/ns/sosa/isObservedBy"> <span>is Observed By</span> </a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/isPropertyOf" title="http://www.w3.org/ns/sosa/isPropertyOf"> <span>is Property Of</span> </a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/isSubSystemOf" title="http://www.w3.org/ns/sosa/isSubSystemOf"> <span>is Sub System Of</span> </a></li>
+  <li><a href="#isTargetPropertyOf" title="https://paitools.github.io/DTMOntology/DTM.owl#isTargetPropertyOf">is target property of</a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/madeBySystem" title="http://www.w3.org/ns/sosa/madeBySystem"> <span>made By System</span> </a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/madeExecution" title="http://www.w3.org/ns/sosa/madeExecution"> <span>made Execution</span> </a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/observedProperty" title="http://www.w3.org/ns/sosa/observedProperty"> <span>observed Property</span> </a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/observes" title="http://www.w3.org/ns/sosa/observes"> <span>observes</span> </a></li>
+ </ul>
+ <div class="entity" id="hasAggregation">
+  <h3>has Aggregation<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://paitools.github.io/DTMOntology/DTM.owl#hasAggregation</p>
+  <div class="comment">
+   <span class="markdown">Links a sensor to an aggregation execution associated with that sensor.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#http://www.w3.org/ns/sosa/Sensor" title="http://www.w3.org/ns/sosa/Sensor">Sensor</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Aggregation" title="https://paitools.github.io/DTMOntology/DTM.owl#Aggregation">Aggregation</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#isAggregationOf" title="https://paitools.github.io/DTMOntology/DTM.owl#isAggregationOf">is Aggregation Of</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.opengis.net/ont/geosparql#hasGeometry">
+  <h3>has Geometry<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.opengis.net/ont/geosparql#hasGeometry</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://www.opengis.net/ont/geosparql#Feature" target="_blank" title="http://www.opengis.net/ont/geosparql#Feature">Feature</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.opengis.net/ont/geosparql#Geometry" target="_blank" title="http://www.opengis.net/ont/geosparql#Geometry">Geometry</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/hasProperty">
+  <h3>has Property<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/hasProperty</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/FeatureOfInterest" target="_blank" title="http://www.w3.org/ns/sosa/FeatureOfInterest">Feature Of Interest</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/Property" target="_blank" title="http://www.w3.org/ns/sosa/Property">Property</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/hasSubSystem">
+  <h3>has Sub System<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/hasSubSystem</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/System" target="_blank" title="http://www.w3.org/ns/sosa/System">System</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/System" target="_blank" title="http://www.w3.org/ns/sosa/System">System</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasTargetProperty">
+  <h3>has target property<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://paitools.github.io/DTMOntology/DTM.owl#hasTargetProperty</p>
+  <div class="comment">
+   <span class="markdown">Links a sensor to its operational target property, defined as a specific target value or relative target tolerance.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#http://www.w3.org/ns/sosa/Sensor" title="http://www.w3.org/ns/sosa/Sensor">Sensor</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#TargetProperty" title="https://paitools.github.io/DTMOntology/DTM.owl#TargetProperty">Target Property</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://qudt.org/schema/qudt/hasUnit">
+  <h3>has Unit<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://qudt.org/schema/qudt/hasUnit</p>
+  <div class="description">
+   <dl>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://qudt.org/schema/qudt/Unit" target="_blank" title="http://qudt.org/schema/qudt/Unit">Unit</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/hosts">
+  <h3>hosts<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/hosts</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#http://www.w3.org/ns/sosa/Platform" title="http://www.w3.org/ns/sosa/Platform">Platform</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/System" target="_blank" title="http://www.w3.org/ns/sosa/System">System</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/implementedBy">
+  <h3>implemented By<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/implementedBy</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/Procedure" target="_blank" title="http://www.w3.org/ns/sosa/Procedure">Procedure</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/System" target="_blank" title="http://www.w3.org/ns/sosa/System">System</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/implements">
+  <h3>implements<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/implements</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/System" target="_blank" title="http://www.w3.org/ns/sosa/System">System</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/Procedure" target="_blank" title="http://www.w3.org/ns/sosa/Procedure">Procedure</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isAggregationOf">
+  <h3>is Aggregation Of<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://paitools.github.io/DTMOntology/DTM.owl#isAggregationOf</p>
+  <div class="comment">
+   <span class="markdown">Links an aggregation execution to the sensor with which it is associated.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Aggregation" title="https://paitools.github.io/DTMOntology/DTM.owl#Aggregation">Aggregation</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#http://www.w3.org/ns/sosa/Sensor" title="http://www.w3.org/ns/sosa/Sensor">Sensor</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#hasAggregation" title="https://paitools.github.io/DTMOntology/DTM.owl#hasAggregation">has Aggregation</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/isHostedBy">
+  <h3>is Hosted By<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/isHostedBy</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/System" target="_blank" title="http://www.w3.org/ns/sosa/System">System</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#http://www.w3.org/ns/sosa/Platform" title="http://www.w3.org/ns/sosa/Platform">Platform</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/isObservedBy">
+  <h3>is Observed By<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/isObservedBy</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/Property" target="_blank" title="http://www.w3.org/ns/sosa/Property">Property</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#http://www.w3.org/ns/sosa/Sensor" title="http://www.w3.org/ns/sosa/Sensor">Sensor</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is also defined as</dt>
+    <dd>
+     <a href="#http://www.w3.org/ns/sosa/isObservedBy">named individual</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/isPropertyOf">
+  <h3>is Property Of<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/isPropertyOf</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/Property" target="_blank" title="http://www.w3.org/ns/sosa/Property">Property</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/FeatureOfInterest" target="_blank" title="http://www.w3.org/ns/sosa/FeatureOfInterest">Feature Of Interest</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/isSubSystemOf">
+  <h3>is Sub System Of<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/isSubSystemOf</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/System" target="_blank" title="http://www.w3.org/ns/sosa/System">System</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/System" target="_blank" title="http://www.w3.org/ns/sosa/System">System</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isTargetPropertyOf">
+  <h3>is target property of<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://paitools.github.io/DTMOntology/DTM.owl#isTargetPropertyOf</p>
+  <div class="comment">
+   <span class="markdown">Inverse of dtm:hasTargetProperty, linking a target value or target tolerance operational property to the corresponding sensor.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#TargetProperty" title="https://paitools.github.io/DTMOntology/DTM.owl#TargetProperty">Target Property</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#http://www.w3.org/ns/sosa/Sensor" title="http://www.w3.org/ns/sosa/Sensor">Sensor</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/madeBySystem">
+  <h3>made By System<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/madeBySystem</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/Execution" target="_blank" title="http://www.w3.org/ns/sosa/Execution">Execution</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/System" target="_blank" title="http://www.w3.org/ns/sosa/System">System</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/madeExecution">
+  <h3>made Execution<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/madeExecution</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/System" target="_blank" title="http://www.w3.org/ns/sosa/System">System</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/Execution" target="_blank" title="http://www.w3.org/ns/sosa/Execution">Execution</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/observedProperty">
+  <h3>observed Property<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/observedProperty</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#http://www.w3.org/ns/sosa/Observation" title="http://www.w3.org/ns/sosa/Observation">Observation</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/Property" target="_blank" title="http://www.w3.org/ns/sosa/Property">Property</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/observes">
+  <h3>observes<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/observes</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#http://www.w3.org/ns/sosa/Sensor" title="http://www.w3.org/ns/sosa/Sensor">Sensor</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/OProperty" target="_blank" title="http://www.w3.org/ns/sosa/OProperty">O Property</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is also defined as</dt>
+    <dd>
+     <a href="#http://www.w3.org/ns/sosa/observes">named individual</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
+ <h3 id="dataproperties-headline" class="list">Data Properties</h3>
+ <ul class="hlist">
+  <li><a href="#http://www.w3.org/ns/sosa/hasSimpleResult" title="http://www.w3.org/ns/sosa/hasSimpleResult"> <span>has Simple Result</span> </a></li>
+  <li><a href="#hasTargetValue" title="https://paitools.github.io/DTMOntology/DTM.owl#hasTargetValue">has target value</a></li>
+  <li><a href="#hasTolerance" title="https://paitools.github.io/DTMOntology/DTM.owl#hasTolerance">has tolerance</a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/resultTime" title="http://www.w3.org/ns/sosa/resultTime"> <span>result Time</span> </a></li>
+ </ul>
+ <div class="entity" id="http://www.w3.org/ns/sosa/hasSimpleResult">
+  <h3>has Simple Result<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/hasSimpleResult</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/Execution" target="_blank" title="http://www.w3.org/ns/sosa/Execution">Execution</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasTargetValue">
+  <h3>has target value<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://paitools.github.io/DTMOntology/DTM.owl#hasTargetValue</p>
+  <div class="comment">
+   <span class="markdown">Specifies the target value associated with a target property.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#TargetProperty" title="https://paitools.github.io/DTMOntology/DTM.owl#TargetProperty">Target Property</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasTolerance">
+  <h3>has tolerance<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://paitools.github.io/DTMOntology/DTM.owl#hasTolerance</p>
+  <div class="comment">
+   <span class="markdown">Specifies the allowed deviation from the target value.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#TargetProperty" title="https://paitools.github.io/DTMOntology/DTM.owl#TargetProperty">Target Property</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/resultTime">
+  <h3>result Time<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/resultTime</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/Execution" target="_blank" title="http://www.w3.org/ns/sosa/Execution">Execution</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="namedindividuals">
+ <h3 id="namedindividuals" class="list">Named Individuals</h3>
+ <ul class="hlist">
+  <li><a href="#http://www.w3.org/ns/sosa/isObservedBy" title="http://www.w3.org/ns/sosa/isObservedBy"> <span>is Observed By</span> </a></li>
+  <li><a href="#http://www.w3.org/ns/sosa/observes" title="http://www.w3.org/ns/sosa/observes"> <span>observes</span> </a></li>
+ </ul>
+ <div class="entity" id="http://www.w3.org/ns/sosa/isObservedBy">
+  <h3>is Observed By<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/isObservedBy</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="http://www.w3.org/2002/07/owl#Property" target="_blank" title="http://www.w3.org/2002/07/owl#Property">Property</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#http://www.w3.org/ns/sosa/isObservedBy">object property</a>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/sosa/observes">
+  <h3>observes<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/observes</p>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="http://www.w3.org/2002/07/owl#Property" target="_blank" title="http://www.w3.org/2002/07/owl#Property">Property</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is also defined as</dt>
+   <dd>
+    <a href="#http://www.w3.org/ns/sosa/observes">object property</a>
+   </dd>
+  </dl>
+ </div>
+</div><div id="legend">
+<h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-c" title="Classes">c</sup>: Classes <br/>
+<sup class="type-op" title="Object Properties">op</sup>: Object Properties <br/>
+<sup class="type-dp" title="Data Properties">dp</sup>: Data Properties <br/>
+<sup class="type-ni" title="Named Individuals">ni</sup>: Named Individuals <br/>
+</div>
+</div>
+</div>
+    
+
+<!--REFERENCES SECTION-->
+  <div id="references">
+<h2 id="ref" class="list">References <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+Add your references here. It is recommended to have them as a list.</span>
+
+</div>
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+
+</div>
+</body>
+</html>
