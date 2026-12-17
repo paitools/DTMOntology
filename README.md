@@ -17,7 +17,7 @@ The DTM Ontology provides a semantic model for representing datacenter thermal m
 
 ## Ontology Documentation:
 
-Ontology Specification with permanent `w3id.org/DTM` identifier:
+Ontology Specification (w3id identifier under approval):
 
 [![Documentation](https://img.shields.io/badge/Documentation-DTM_Ontology-blue)](https://paitools.github.io/DTMOntology/docs/index-en.html)
 
