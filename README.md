@@ -101,4 +101,4 @@ All resources are licensed under the [Creative Commons Attribution-NonCommercial
 
 ## Citation
 
-Ivanovic, P., & Wanniarachchi, S. (2026). paitools/DTMOntology: DTMen/DTM v1.0: Pre-publication Release. Zenodo. https://doi.org/10.5281/zenodo.19947986
+Ivanovic, P., Wanniarachchi, S., & Maleshkova, M. (2026). paitools/DTMOntology: DTMen v1.0: Pre-publication Release Zenodo. (https://doi.org/10.5281/zenodo.25345173)
