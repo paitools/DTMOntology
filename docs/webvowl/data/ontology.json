@@ -1,0 +1,865 @@
+{
+  "_comment" : "Created with OWL2VOWL (version 1.1.0), http://vowl.visualdataweb.org",
+  "header" : {
+    "languages" : [ "en", "undefined" ],
+    "baseIris" : [ "https://paitools.github.io/DTMOntology/DTM.owl", "http://www.w3.org/1999/02/22-rdf-syntax-ns", "http://qudt.org/schema/qudt", "http://www.opengis.net/ont/sf", "http://www.w3.org/2000/01/rdf-schema", "http://www.w3.org/2001/XMLSchema", "http://www.w3.org/ns/sosa", "http://xmlns.com/foaf/0.1", "http://www.opengis.net/ont/geosparql" ],
+    "prefixList" : {
+      "owl" : "http://www.w3.org/2002/07/owl#",
+      "ex" : "http://example.org/individuals#",
+      "sf" : "http://www.opengis.net/ont/sf#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "qudt" : "http://qudt.org/schema/qudt/",
+      "dct" : "http://purl.org/dc/terms/",
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "bibo" : "http://purl.org/ontology/bibo/",
+      "dtm" : "https://paitools.github.io/DTMOntology/DTM.owl#",
+      "unit" : "http://qudt.org/vocab/unit/",
+      "rdf" : "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "sosa" : "http://www.w3.org/ns/sosa/",
+      "geo" : "http://www.opengis.net/ont/geosparql#",
+      "xml" : "http://www.w3.org/XML/1998/namespace",
+      "foaf" : "http://xmlns.com/foaf/0.1/"
+    },
+    "title" : {
+      "undefined" : "DTM – Datacenter Thermal Management Ontology"
+    },
+    "iri" : "https://paitools.github.io/DTMOntology/DTM.owl",
+    "author" : [ "_:genid2147483649", "_:genid2147483648", "_:genid2147483650" ],
+    "comments" : {
+      "en" : "The DTM Ontology provides a semantic model for representing datacenter thermal management telemetry. It extends the W3C SOSA 2023 standard to capture datacenter cooling concepts, including heat pumps, heat exchangers, pumps, coolers, and re-coolers. Designed for the datacenter thermal management domain, the ontology supports anomaly detection, real-time condition monitoring, and advanced system analytics."
+    },
+    "other" : {
+      "license" : [ {
+        "identifier" : "license",
+        "language" : "undefined",
+        "value" : "https://creativecommons.org/licenses/by/4.0/",
+        "type" : "iri"
+      } ],
+      "creator" : [ {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "_:genid2147483650",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "_:genid2147483648",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "_:genid2147483649",
+        "type" : "label"
+      } ],
+      "created" : [ {
+        "identifier" : "created",
+        "language" : "undefined",
+        "value" : "2026-02-09",
+        "type" : "label"
+      } ],
+      "bibliographicCitation" : [ {
+        "identifier" : "bibliographicCitation",
+        "language" : "undefined",
+        "value" : "Pavle Ivanovic, Shashini Wanniarachchi, Maria Maleshkova (2026): DTM – Datacenter Thermal Management Ontology. https://doi.org/10.5281/zenodo.25345173",
+        "type" : "label"
+      } ],
+      "title" : [ {
+        "identifier" : "title",
+        "language" : "undefined",
+        "value" : "DTM – Datacenter Thermal Management Ontology",
+        "type" : "label"
+      } ],
+      "fundedBy" : [ {
+        "identifier" : "fundedBy",
+        "language" : "undefined",
+        "value" : "http://example.org/individuals#DTEC",
+        "type" : "iri"
+      } ],
+      "doi" : [ {
+        "identifier" : "doi",
+        "language" : "undefined",
+        "value" : "10.5281/zenodo.25345173",
+        "type" : "label"
+      } ]
+    }
+  },
+  "namespace" : [ ],
+  "class" : [ {
+    "id" : "0",
+    "type" : "owl:Class"
+  }, {
+    "id" : "1",
+    "type" : "owl:Class"
+  }, {
+    "id" : "4",
+    "type" : "owl:Class"
+  }, {
+    "id" : "10",
+    "type" : "owl:Class"
+  }, {
+    "id" : "5",
+    "type" : "owl:Class"
+  }, {
+    "id" : "3",
+    "type" : "owl:Class"
+  }, {
+    "id" : "9",
+    "type" : "owl:Class"
+  }, {
+    "id" : "8",
+    "type" : "owl:Class"
+  }, {
+    "id" : "24",
+    "type" : "owl:Class"
+  }, {
+    "id" : "28",
+    "type" : "owl:Class"
+  }, {
+    "id" : "23",
+    "type" : "owl:Class"
+  }, {
+    "id" : "41",
+    "type" : "owl:Class"
+  }, {
+    "id" : "22",
+    "type" : "owl:Class"
+  }, {
+    "id" : "14",
+    "type" : "owl:Class"
+  }, {
+    "id" : "30",
+    "type" : "owl:Class"
+  }, {
+    "id" : "37",
+    "type" : "owl:Class"
+  }, {
+    "id" : "12",
+    "type" : "owl:Class"
+  }, {
+    "id" : "45",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "27",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "47",
+    "type" : "rdfs:Literal"
+  }, {
+    "id" : "18",
+    "type" : "owl:Class"
+  }, {
+    "id" : "6",
+    "type" : "owl:Class"
+  }, {
+    "id" : "54",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "56",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "20",
+    "type" : "owl:Class"
+  }, {
+    "id" : "39",
+    "type" : "owl:Class"
+  }, {
+    "id" : "7",
+    "type" : "owl:Class"
+  } ],
+  "classAttribute" : [ {
+    "iri" : "https://paitools.github.io/DTMOntology/DTM.owl#CoolerSystem",
+    "baseIri" : "https://paitools.github.io/DTMOntology/DTM.owl",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "CoolerSystem",
+      "undefined" : "Cooler System"
+    },
+    "comment" : {
+      "undefined" : "Represents coolers, re-coolers and freecoolers as sensor systems within data center thermal management installation."
+    },
+    "id" : "0",
+    "superClasses" : [ "1" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/System",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "System"
+    },
+    "subClasses" : [ "0", "5", "6", "7", "8" ],
+    "attributes" : [ "external" ],
+    "id" : "1"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/Property",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Property"
+    },
+    "subClasses" : [ "9" ],
+    "attributes" : [ "external" ],
+    "id" : "4"
+  }, {
+    "iri" : "http://qudt.org/schema/qudt/Unit",
+    "baseIri" : "http://qudt.org/schema/qudt",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Unit"
+    },
+    "attributes" : [ "external" ],
+    "id" : "10"
+  }, {
+    "iri" : "https://paitools.github.io/DTMOntology/DTM.owl#ProcessingSystem",
+    "baseIri" : "https://paitools.github.io/DTMOntology/DTM.owl",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ProcessingSystem",
+      "undefined" : "Processing System"
+    },
+    "comment" : {
+      "undefined" : "Represents processing systems that produce data in a form of aggregations, anomaly detections, classifications, etc."
+    },
+    "id" : "5",
+    "superClasses" : [ "1" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/Observation",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Observation"
+    },
+    "attributes" : [ "external" ],
+    "id" : "3",
+    "superClasses" : [ "14" ]
+  }, {
+    "iri" : "https://paitools.github.io/DTMOntology/DTM.owl#TargetProperty",
+    "baseIri" : "https://paitools.github.io/DTMOntology/DTM.owl",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "TargetProperty",
+      "undefined" : "Target Property"
+    },
+    "comment" : {
+      "undefined" : "Represents a placeholder class for defining operational target properties, including target values and target tolerances."
+    },
+    "id" : "9",
+    "superClasses" : [ "4" ]
+  }, {
+    "iri" : "https://paitools.github.io/DTMOntology/DTM.owl#PumpSystem",
+    "baseIri" : "https://paitools.github.io/DTMOntology/DTM.owl",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "PumpSystem",
+      "undefined" : "Pump System"
+    },
+    "comment" : {
+      "undefined" : "Represents pumps as sensor systems within data center thermal management installation."
+    },
+    "id" : "8",
+    "superClasses" : [ "1" ]
+  }, {
+    "iri" : "http://www.opengis.net/ont/sf#Point",
+    "baseIri" : "http://www.opengis.net/ont/sf",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Point"
+    },
+    "attributes" : [ "external" ],
+    "id" : "24",
+    "superClasses" : [ "23" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/OProperty",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "OProperty"
+    },
+    "attributes" : [ "external" ],
+    "id" : "28"
+  }, {
+    "iri" : "http://www.opengis.net/ont/geosparql#Geometry",
+    "baseIri" : "http://www.opengis.net/ont/geosparql",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Geometry"
+    },
+    "subClasses" : [ "24" ],
+    "attributes" : [ "external" ],
+    "id" : "23"
+  }, {
+    "iri" : "http://xmlns.com/foaf/0.1/Person",
+    "baseIri" : "http://xmlns.com/foaf/0.1",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Person"
+    },
+    "attributes" : [ "external" ],
+    "id" : "41"
+  }, {
+    "iri" : "http://www.opengis.net/ont/geosparql#Feature",
+    "baseIri" : "http://www.opengis.net/ont/geosparql",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Feature"
+    },
+    "subClasses" : [ "18" ],
+    "attributes" : [ "external" ],
+    "id" : "22"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/Execution",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Execution"
+    },
+    "subClasses" : [ "3", "12" ],
+    "attributes" : [ "external" ],
+    "id" : "14"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/Procedure",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Procedure"
+    },
+    "attributes" : [ "external" ],
+    "id" : "30"
+  }, {
+    "iri" : "https://paitools.github.io/DTMOntology/DTM.owl#Device",
+    "baseIri" : "https://paitools.github.io/DTMOntology/DTM.owl",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Device",
+      "undefined" : "Device"
+    },
+    "comment" : {
+      "undefined" : "Represents devices that host sensors, such as pumps, heat exchangers, coolers, etc."
+    },
+    "id" : "37",
+    "superClasses" : [ "18" ]
+  }, {
+    "iri" : "https://paitools.github.io/DTMOntology/DTM.owl#Aggregation",
+    "baseIri" : "https://paitools.github.io/DTMOntology/DTM.owl",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Aggregation",
+      "undefined" : "Aggregation"
+    },
+    "comment" : {
+      "undefined" : "Represents data aggregations as a result of the processing system's execution of the aggregation procedure."
+    },
+    "id" : "12",
+    "superClasses" : [ "14" ]
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "45",
+    "label" : {
+      "IRI-based" : "decimal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "27",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "id" : "47",
+    "label" : {
+      "IRI-based" : "Literal",
+      "undefined" : "Literal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/Platform",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Platform"
+    },
+    "subClasses" : [ "39", "37" ],
+    "attributes" : [ "external" ],
+    "id" : "18",
+    "superClasses" : [ "22" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/Sensor",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Sensor"
+    },
+    "attributes" : [ "external" ],
+    "id" : "6",
+    "superClasses" : [ "1" ]
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#dateTime",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "54",
+    "label" : {
+      "IRI-based" : "dateTime"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "56",
+    "label" : {
+      "IRI-based" : "decimal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/FeatureOfInterest",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "FeatureOfInterest"
+    },
+    "attributes" : [ "external" ],
+    "id" : "20"
+  }, {
+    "iri" : "https://paitools.github.io/DTMOntology/DTM.owl#Structure",
+    "baseIri" : "https://paitools.github.io/DTMOntology/DTM.owl",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Structure",
+      "undefined" : "Structure"
+    },
+    "comment" : {
+      "undefined" : "Represents structures that host sensors, such as racks, walls, or other installations."
+    },
+    "id" : "39",
+    "superClasses" : [ "18" ]
+  }, {
+    "iri" : "https://paitools.github.io/DTMOntology/DTM.owl#HeatExchangerSystem",
+    "baseIri" : "https://paitools.github.io/DTMOntology/DTM.owl",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "HeatExchangerSystem",
+      "undefined" : "Heat Exchanger System"
+    },
+    "comment" : {
+      "undefined" : "Represents heat exchangers as sensor systems within data center thermal management installation."
+    },
+    "id" : "7",
+    "superClasses" : [ "1" ]
+  } ],
+  "property" : [ {
+    "id" : "2",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "11",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "15",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "16",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "17",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "19",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "21",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "25",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "26",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "29",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "31",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "32",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "33",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "34",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "35",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "36",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "38",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "40",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "42",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "43",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "44",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "46",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "48",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "49",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "50",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "51",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "52",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "53",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "55",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "57",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "13",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "58",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "59",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "60",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "61",
+    "type" : "owl:datatypeProperty"
+  } ],
+  "propertyAttribute" : [ {
+    "iri" : "http://www.w3.org/ns/sosa/observedProperty",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "4",
+    "label" : {
+      "IRI-based" : "observedProperty"
+    },
+    "domain" : "3",
+    "attributes" : [ "external", "object" ],
+    "id" : "2"
+  }, {
+    "iri" : "https://paitools.github.io/DTMOntology/DTM.owl#isAggregationOf",
+    "inverse" : "13",
+    "baseIri" : "https://paitools.github.io/DTMOntology/DTM.owl",
+    "range" : "6",
+    "label" : {
+      "IRI-based" : "isAggregationOf"
+    },
+    "domain" : "12",
+    "comment" : {
+      "en" : "Links an aggregation execution to the sensor with which it is associated."
+    },
+    "attributes" : [ "object" ],
+    "id" : "11"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/isObservedBy",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "6",
+    "label" : {
+      "IRI-based" : "isObservedBy"
+    },
+    "domain" : "4",
+    "attributes" : [ "external", "object" ],
+    "id" : "15"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/madeBySystem",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "madeBySystem"
+    },
+    "domain" : "14",
+    "attributes" : [ "external", "object" ],
+    "id" : "16"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/hosts",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "hosts"
+    },
+    "domain" : "18",
+    "attributes" : [ "external", "object" ],
+    "id" : "17"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/hasProperty",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "4",
+    "label" : {
+      "IRI-based" : "hasProperty"
+    },
+    "domain" : "20",
+    "attributes" : [ "external", "object" ],
+    "id" : "19"
+  }, {
+    "iri" : "http://www.opengis.net/ont/geosparql#hasGeometry",
+    "baseIri" : "http://www.opengis.net/ont/geosparql",
+    "range" : "23",
+    "label" : {
+      "IRI-based" : "hasGeometry"
+    },
+    "domain" : "22",
+    "attributes" : [ "external", "object" ],
+    "id" : "21"
+  }, {
+    "iri" : "https://paitools.github.io/DTMOntology/DTM.owl#hasTargetProperty",
+    "baseIri" : "https://paitools.github.io/DTMOntology/DTM.owl",
+    "range" : "9",
+    "label" : {
+      "IRI-based" : "hasTargetProperty",
+      "undefined" : "has target property"
+    },
+    "domain" : "6",
+    "comment" : {
+      "undefined" : "Links a sensor to its operational target property, defined as a specific target value or relative target tolerance."
+    },
+    "attributes" : [ "object" ],
+    "id" : "25"
+  }, {
+    "iri" : "http://qudt.org/schema/qudt/hasUnit",
+    "baseIri" : "http://qudt.org/schema/qudt",
+    "range" : "10",
+    "label" : {
+      "IRI-based" : "hasUnit"
+    },
+    "domain" : "27",
+    "attributes" : [ "external", "object" ],
+    "id" : "26"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/implements",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "30",
+    "label" : {
+      "IRI-based" : "implements"
+    },
+    "domain" : "1",
+    "attributes" : [ "external", "object" ],
+    "id" : "29"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/isPropertyOf",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "20",
+    "label" : {
+      "IRI-based" : "isPropertyOf"
+    },
+    "domain" : "4",
+    "attributes" : [ "external", "object" ],
+    "id" : "31"
+  }, {
+    "iri" : "https://paitools.github.io/DTMOntology/DTM.owl#isTargetPropertyOf",
+    "baseIri" : "https://paitools.github.io/DTMOntology/DTM.owl",
+    "range" : "6",
+    "label" : {
+      "IRI-based" : "isTargetPropertyOf",
+      "undefined" : "is target property of"
+    },
+    "domain" : "9",
+    "comment" : {
+      "undefined" : "Inverse of dtm:hasTargetProperty, linking a target value or target tolerance operational property to the corresponding sensor."
+    },
+    "attributes" : [ "object" ],
+    "id" : "32"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/isHostedBy",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "18",
+    "label" : {
+      "IRI-based" : "isHostedBy"
+    },
+    "domain" : "1",
+    "attributes" : [ "external", "object" ],
+    "id" : "33"
+  }, {
+    "range" : "14",
+    "domain" : "12",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "34"
+  }, {
+    "range" : "14",
+    "domain" : "3",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "35"
+  }, {
+    "range" : "18",
+    "domain" : "37",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "36"
+  }, {
+    "range" : "18",
+    "domain" : "39",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "38"
+  }, {
+    "range" : "4",
+    "domain" : "9",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "40"
+  }, {
+    "range" : "22",
+    "domain" : "18",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "42"
+  }, {
+    "range" : "23",
+    "domain" : "24",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "43"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/observes",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "28",
+    "label" : {
+      "IRI-based" : "observes"
+    },
+    "domain" : "6",
+    "attributes" : [ "external", "object" ],
+    "id" : "44"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/implementedBy",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "implementedBy"
+    },
+    "domain" : "30",
+    "attributes" : [ "external", "object" ],
+    "id" : "46"
+  }, {
+    "range" : "1",
+    "domain" : "0",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "48"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/hasSubSystem",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "hasSubSystem"
+    },
+    "domain" : "1",
+    "attributes" : [ "external", "object" ],
+    "id" : "49"
+  }, {
+    "range" : "1",
+    "domain" : "5",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "50"
+  }, {
+    "range" : "1",
+    "domain" : "6",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "51"
+  }, {
+    "range" : "1",
+    "domain" : "7",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "52"
+  }, {
+    "range" : "1",
+    "domain" : "8",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "53"
+  }, {
+    "iri" : "https://paitools.github.io/DTMOntology/DTM.owl#hasTargetValue",
+    "baseIri" : "https://paitools.github.io/DTMOntology/DTM.owl",
+    "range" : "45",
+    "label" : {
+      "IRI-based" : "hasTargetValue",
+      "undefined" : "has target value"
+    },
+    "domain" : "9",
+    "comment" : {
+      "en" : "Specifies the target value associated with a target property."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "55"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/resultTime",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "54",
+    "label" : {
+      "IRI-based" : "resultTime"
+    },
+    "domain" : "14",
+    "attributes" : [ "datatype", "external" ],
+    "id" : "57"
+  }, {
+    "iri" : "https://paitools.github.io/DTMOntology/DTM.owl#hasAggregation",
+    "baseIri" : "https://paitools.github.io/DTMOntology/DTM.owl",
+    "range" : "12",
+    "label" : {
+      "IRI-based" : "hasAggregation"
+    },
+    "domain" : "6",
+    "comment" : {
+      "en" : "Links a sensor to an aggregation execution associated with that sensor."
+    },
+    "attributes" : [ "object" ],
+    "id" : "13"
+  }, {
+    "iri" : "https://paitools.github.io/DTMOntology/DTM.owl#hasTolerance",
+    "baseIri" : "https://paitools.github.io/DTMOntology/DTM.owl",
+    "range" : "56",
+    "label" : {
+      "IRI-based" : "hasTolerance",
+      "undefined" : "has tolerance"
+    },
+    "domain" : "9",
+    "comment" : {
+      "en" : "Specifies the allowed deviation from the target value."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "58"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/isSubSystemOf",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "1",
+    "label" : {
+      "IRI-based" : "isSubSystemOf"
+    },
+    "domain" : "1",
+    "attributes" : [ "external", "object" ],
+    "id" : "59"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/madeExecution",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "14",
+    "label" : {
+      "IRI-based" : "madeExecution"
+    },
+    "domain" : "1",
+    "attributes" : [ "external", "object" ],
+    "id" : "60"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/hasSimpleResult",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "47",
+    "label" : {
+      "IRI-based" : "hasSimpleResult"
+    },
+    "domain" : "14",
+    "attributes" : [ "datatype", "external" ],
+    "id" : "61"
+  } ]
+}

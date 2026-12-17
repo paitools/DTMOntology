@@ -1,0 +1,364 @@
+@prefix : <https://paitools.github.io/DTMOntology/DTM.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <https://paitools.github.io/DTMOntology/DTM.owl#> .
+
+<https://paitools.github.io/DTMOntology/DTM.owl> rdf:type owl:Ontology ;
+                                                  owl:imports <http://www.w3.org/ns/sosa/2023/> ;
+                                                  <http://purl.org/dc/terms/bibliographicCitation> "Pavle Ivanovic, Shashini Wanniarachchi, Maria Maleshkova (2026): DTM – Datacenter Thermal Management Ontology. https://doi.org/10.5281/zenodo.25345173" ;
+                                                  <http://purl.org/dc/terms/created> "2026-02-09"^^xsd:date ;
+                                                  <http://purl.org/dc/terms/creator> _:genid1 ,
+                                                                                     _:genid2 ,
+                                                                                     _:genid3 ;
+                                                  <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> ;
+                                                  <http://purl.org/dc/terms/title> "DTM – Datacenter Thermal Management Ontology" ;
+                                                  <http://purl.org/ontology/bibo/doi> "10.5281/zenodo.25345173" ;
+                                                  rdfs:comment "The DTM Ontology provides a semantic model for representing datacenter thermal management telemetry. It extends the W3C SOSA 2023 standard to capture datacenter cooling concepts, including heat pumps, heat exchangers, pumps, coolers, and re-coolers. Designed for the datacenter thermal management domain, the ontology supports anomaly detection, real-time condition monitoring, and advanced system analytics."@en ;
+                                                  <http://xmlns.com/foaf/0.1/fundedBy> <http://example.org/individuals#DTEC> .
+
+_:genid1 rdf:type <http://xmlns.com/foaf/0.1/Person> ;
+          <http://xmlns.com/foaf/0.1/homepage> <https://orcid.org/0000-0001-7757-094X> ;
+          <http://xmlns.com/foaf/0.1/mbox> <mailto:ivanovip@hsu-hh.de> ;
+          <http://xmlns.com/foaf/0.1/name> "Pavle Ivanovic" .
+
+_:genid2 rdf:type <http://xmlns.com/foaf/0.1/Person> ;
+          <http://xmlns.com/foaf/0.1/homepage> <https://orcid.org/0000-0002-0827-2057> ;
+          <http://xmlns.com/foaf/0.1/mbox> <mailto:wanniars@hsu-hh.de> ;
+          <http://xmlns.com/foaf/0.1/name> "Shashini Wanniarachchi" .
+
+_:genid3 rdf:type <http://xmlns.com/foaf/0.1/Person> ;
+          <http://xmlns.com/foaf/0.1/homepage> <https://orcid.org/0000-0003-3458-4748> ;
+          <http://xmlns.com/foaf/0.1/mbox> <mailto:maleshkm@hsu-hh.de> ;
+          <http://xmlns.com/foaf/0.1/name> "Maria Maleshkova" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/ontology/bibo/doi
+<http://purl.org/ontology/bibo/doi> rdf:type owl:AnnotationProperty .
+
+
+###  http://xmlns.com/foaf/0.1/fundedBy
+<http://xmlns.com/foaf/0.1/fundedBy> rdf:type owl:AnnotationProperty .
+
+
+###  http://xmlns.com/foaf/0.1/homepage
+<http://xmlns.com/foaf/0.1/homepage> rdf:type owl:AnnotationProperty .
+
+
+###  http://xmlns.com/foaf/0.1/mbox
+<http://xmlns.com/foaf/0.1/mbox> rdf:type owl:AnnotationProperty .
+
+
+###  http://xmlns.com/foaf/0.1/name
+<http://xmlns.com/foaf/0.1/name> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://qudt.org/schema/qudt/hasUnit
+<http://qudt.org/schema/qudt/hasUnit> rdf:type owl:ObjectProperty ;
+                                      rdfs:range <http://qudt.org/schema/qudt/Unit> .
+
+
+###  http://www.opengis.net/ont/geosparql#hasGeometry
+<http://www.opengis.net/ont/geosparql#hasGeometry> rdf:type owl:ObjectProperty ;
+                                                   rdfs:domain <http://www.opengis.net/ont/geosparql#Feature> ;
+                                                   rdfs:range <http://www.opengis.net/ont/geosparql#Geometry> .
+
+
+###  http://www.w3.org/ns/sosa/hasProperty
+<http://www.w3.org/ns/sosa/hasProperty> rdf:type owl:ObjectProperty ;
+                                        rdfs:domain <http://www.w3.org/ns/sosa/FeatureOfInterest> ;
+                                        rdfs:range <http://www.w3.org/ns/sosa/Property> .
+
+
+###  http://www.w3.org/ns/sosa/hasSubSystem
+<http://www.w3.org/ns/sosa/hasSubSystem> rdf:type owl:ObjectProperty ;
+                                         rdfs:domain <http://www.w3.org/ns/sosa/System> ;
+                                         rdfs:range <http://www.w3.org/ns/sosa/System> .
+
+
+###  http://www.w3.org/ns/sosa/hosts
+<http://www.w3.org/ns/sosa/hosts> rdf:type owl:ObjectProperty ;
+                                  rdfs:domain <http://www.w3.org/ns/sosa/Platform> ;
+                                  rdfs:range <http://www.w3.org/ns/sosa/System> .
+
+
+###  http://www.w3.org/ns/sosa/implementedBy
+<http://www.w3.org/ns/sosa/implementedBy> rdf:type owl:ObjectProperty ;
+                                          rdfs:domain <http://www.w3.org/ns/sosa/Procedure> ;
+                                          rdfs:range <http://www.w3.org/ns/sosa/System> .
+
+
+###  http://www.w3.org/ns/sosa/implements
+<http://www.w3.org/ns/sosa/implements> rdf:type owl:ObjectProperty ;
+                                       rdfs:domain <http://www.w3.org/ns/sosa/System> ;
+                                       rdfs:range <http://www.w3.org/ns/sosa/Procedure> .
+
+
+###  http://www.w3.org/ns/sosa/isHostedBy
+<http://www.w3.org/ns/sosa/isHostedBy> rdf:type owl:ObjectProperty ;
+                                       rdfs:domain <http://www.w3.org/ns/sosa/System> ;
+                                       rdfs:range <http://www.w3.org/ns/sosa/Platform> .
+
+
+###  http://www.w3.org/ns/sosa/isObservedBy
+<http://www.w3.org/ns/sosa/isObservedBy> rdf:type owl:ObjectProperty ;
+                                         rdfs:domain <http://www.w3.org/ns/sosa/Property> ;
+                                         rdfs:range <http://www.w3.org/ns/sosa/Sensor> .
+
+
+###  http://www.w3.org/ns/sosa/isPropertyOf
+<http://www.w3.org/ns/sosa/isPropertyOf> rdf:type owl:ObjectProperty ;
+                                         rdfs:domain <http://www.w3.org/ns/sosa/Property> ;
+                                         rdfs:range <http://www.w3.org/ns/sosa/FeatureOfInterest> .
+
+
+###  http://www.w3.org/ns/sosa/isSubSystemOf
+<http://www.w3.org/ns/sosa/isSubSystemOf> rdf:type owl:ObjectProperty ;
+                                          rdfs:domain <http://www.w3.org/ns/sosa/System> ;
+                                          rdfs:range <http://www.w3.org/ns/sosa/System> .
+
+
+###  http://www.w3.org/ns/sosa/madeBySystem
+<http://www.w3.org/ns/sosa/madeBySystem> rdf:type owl:ObjectProperty ;
+                                         rdfs:domain <http://www.w3.org/ns/sosa/Execution> ;
+                                         rdfs:range <http://www.w3.org/ns/sosa/System> .
+
+
+###  http://www.w3.org/ns/sosa/madeExecution
+<http://www.w3.org/ns/sosa/madeExecution> rdf:type owl:ObjectProperty ;
+                                          rdfs:domain <http://www.w3.org/ns/sosa/System> ;
+                                          rdfs:range <http://www.w3.org/ns/sosa/Execution> .
+
+
+###  http://www.w3.org/ns/sosa/observedProperty
+<http://www.w3.org/ns/sosa/observedProperty> rdf:type owl:ObjectProperty ;
+                                             rdfs:domain <http://www.w3.org/ns/sosa/Observation> ;
+                                             rdfs:range <http://www.w3.org/ns/sosa/Property> .
+
+
+###  http://www.w3.org/ns/sosa/observes
+<http://www.w3.org/ns/sosa/observes> rdf:type owl:ObjectProperty ;
+                                     rdfs:domain <http://www.w3.org/ns/sosa/Sensor> ;
+                                     rdfs:range <http://www.w3.org/ns/sosa/OProperty> .
+
+
+###  https://paitools.github.io/DTMOntology/DTM.owl#hasAggregation
+:hasAggregation rdf:type owl:ObjectProperty ;
+                rdfs:domain <http://www.w3.org/ns/sosa/Sensor> ;
+                rdfs:range :Aggregation ;
+                rdfs:comment "Links a sensor to an aggregation execution associated with that sensor."@en .
+
+
+###  https://paitools.github.io/DTMOntology/DTM.owl#hasTargetProperty
+:hasTargetProperty rdf:type owl:ObjectProperty ;
+                   rdfs:domain <http://www.w3.org/ns/sosa/Sensor> ;
+                   rdfs:range :TargetProperty ;
+                   rdfs:comment "Links a sensor to its operational target property, defined as a specific target value or relative target tolerance." ;
+                   rdfs:label "has target property" .
+
+
+###  https://paitools.github.io/DTMOntology/DTM.owl#isAggregationOf
+:isAggregationOf rdf:type owl:ObjectProperty ;
+                 owl:inverseOf :hasAggregation ;
+                 rdfs:domain :Aggregation ;
+                 rdfs:range <http://www.w3.org/ns/sosa/Sensor> ;
+                 rdfs:comment "Links an aggregation execution to the sensor with which it is associated."@en .
+
+
+###  https://paitools.github.io/DTMOntology/DTM.owl#isTargetPropertyOf
+:isTargetPropertyOf rdf:type owl:ObjectProperty ;
+                    rdfs:domain :TargetProperty ;
+                    rdfs:range <http://www.w3.org/ns/sosa/Sensor> ;
+                    rdfs:comment "Inverse of dtm:hasTargetProperty, linking a target value or target tolerance operational property to the corresponding sensor." ;
+                    rdfs:label "is target property of" .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.w3.org/ns/sosa/hasSimpleResult
+<http://www.w3.org/ns/sosa/hasSimpleResult> rdf:type owl:DatatypeProperty ;
+                                            rdfs:domain <http://www.w3.org/ns/sosa/Execution> .
+
+
+###  http://www.w3.org/ns/sosa/resultTime
+<http://www.w3.org/ns/sosa/resultTime> rdf:type owl:DatatypeProperty ;
+                                       rdfs:domain <http://www.w3.org/ns/sosa/Execution> ;
+                                       rdfs:range xsd:dateTime .
+
+
+###  https://paitools.github.io/DTMOntology/DTM.owl#hasTargetValue
+:hasTargetValue rdf:type owl:DatatypeProperty ;
+                rdfs:domain :TargetProperty ;
+                rdfs:range xsd:decimal ;
+                rdfs:comment "Specifies the target value associated with a target property."@en ;
+                rdfs:label "has target value" .
+
+
+###  https://paitools.github.io/DTMOntology/DTM.owl#hasTolerance
+:hasTolerance rdf:type owl:DatatypeProperty ;
+              rdfs:domain :TargetProperty ;
+              rdfs:range xsd:decimal ;
+              rdfs:comment "Specifies the allowed deviation from the target value."@en ;
+              rdfs:label "has tolerance" .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://qudt.org/schema/qudt/Unit
+<http://qudt.org/schema/qudt/Unit> rdf:type owl:Class .
+
+
+###  http://www.opengis.net/ont/geosparql#Feature
+<http://www.opengis.net/ont/geosparql#Feature> rdf:type owl:Class .
+
+
+###  http://www.opengis.net/ont/geosparql#Geometry
+<http://www.opengis.net/ont/geosparql#Geometry> rdf:type owl:Class .
+
+
+###  http://www.opengis.net/ont/sf#Point
+<http://www.opengis.net/ont/sf#Point> rdf:type owl:Class ;
+                                      rdfs:subClassOf <http://www.opengis.net/ont/geosparql#Geometry> .
+
+
+###  http://www.w3.org/ns/sosa/Execution
+<http://www.w3.org/ns/sosa/Execution> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/sosa/FeatureOfInterest
+<http://www.w3.org/ns/sosa/FeatureOfInterest> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/sosa/OProperty
+<http://www.w3.org/ns/sosa/OProperty> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/sosa/Observation
+<http://www.w3.org/ns/sosa/Observation> rdf:type owl:Class ;
+                                        rdfs:subClassOf <http://www.w3.org/ns/sosa/Execution> .
+
+
+###  http://www.w3.org/ns/sosa/Platform
+<http://www.w3.org/ns/sosa/Platform> rdf:type owl:Class ;
+                                     rdfs:subClassOf <http://www.opengis.net/ont/geosparql#Feature> .
+
+
+###  http://www.w3.org/ns/sosa/Procedure
+<http://www.w3.org/ns/sosa/Procedure> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/sosa/Property
+<http://www.w3.org/ns/sosa/Property> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/sosa/Sensor
+<http://www.w3.org/ns/sosa/Sensor> rdf:type owl:Class ;
+                                   rdfs:subClassOf <http://www.w3.org/ns/sosa/System> .
+
+
+###  http://www.w3.org/ns/sosa/System
+<http://www.w3.org/ns/sosa/System> rdf:type owl:Class .
+
+
+###  http://xmlns.com/foaf/0.1/Person
+<http://xmlns.com/foaf/0.1/Person> rdf:type owl:Class .
+
+
+###  https://paitools.github.io/DTMOntology/DTM.owl#Aggregation
+:Aggregation rdf:type owl:Class ;
+             rdfs:subClassOf <http://www.w3.org/ns/sosa/Execution> ;
+             rdfs:comment "Represents data aggregations as a result of the processing system's execution of the aggregation procedure." ;
+             rdfs:label "Aggregation" .
+
+
+###  https://paitools.github.io/DTMOntology/DTM.owl#CoolerSystem
+:CoolerSystem rdf:type owl:Class ;
+              rdfs:subClassOf <http://www.w3.org/ns/sosa/System> ;
+              rdfs:comment "Represents coolers, re-coolers and freecoolers as sensor systems within data center thermal management installation." ;
+              rdfs:label "Cooler System" .
+
+
+###  https://paitools.github.io/DTMOntology/DTM.owl#Device
+:Device rdf:type owl:Class ;
+        rdfs:subClassOf <http://www.w3.org/ns/sosa/Platform> ;
+        rdfs:comment "Represents devices that host sensors, such as pumps, heat exchangers, coolers, etc." ;
+        rdfs:label "Device" .
+
+
+###  https://paitools.github.io/DTMOntology/DTM.owl#HeatExchangerSystem
+:HeatExchangerSystem rdf:type owl:Class ;
+                     rdfs:subClassOf <http://www.w3.org/ns/sosa/System> ;
+                     rdfs:comment "Represents heat exchangers as sensor systems within data center thermal management installation." ;
+                     rdfs:label "Heat Exchanger System" .
+
+
+###  https://paitools.github.io/DTMOntology/DTM.owl#ProcessingSystem
+:ProcessingSystem rdf:type owl:Class ;
+                  rdfs:subClassOf <http://www.w3.org/ns/sosa/System> ;
+                  rdfs:comment "Represents processing systems that produce data in a form of aggregations, anomaly detections, classifications, etc." ;
+                  rdfs:label "Processing System" .
+
+
+###  https://paitools.github.io/DTMOntology/DTM.owl#PumpSystem
+:PumpSystem rdf:type owl:Class ;
+            rdfs:subClassOf <http://www.w3.org/ns/sosa/System> ;
+            rdfs:comment "Represents pumps as sensor systems within data center thermal management installation." ;
+            rdfs:label "Pump System" .
+
+
+###  https://paitools.github.io/DTMOntology/DTM.owl#Structure
+:Structure rdf:type owl:Class ;
+           rdfs:subClassOf <http://www.w3.org/ns/sosa/Platform> ;
+           rdfs:comment "Represents structures that host sensors, such as racks, walls, or other installations." ;
+           rdfs:label "Structure" .
+
+
+###  https://paitools.github.io/DTMOntology/DTM.owl#TargetProperty
+:TargetProperty rdf:type owl:Class ;
+                rdfs:subClassOf <http://www.w3.org/ns/sosa/Property> ;
+                rdfs:comment "Represents a placeholder class for defining operational target properties, including target values and target tolerances." ;
+                rdfs:label "Target Property" .
+
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/
